@@ -16,7 +16,7 @@ def normalize_cross_references(raw_refs):
     """Devuelve todas las referencias cruzadas normalizadas separadas por espacio."""
     if not raw_refs:
         return ''
-    tokens = re.split(r'[,;\n/]+', raw_refs)
+    tokens = re.split(r'[,;\n]+', raw_refs)
     normalized = []
     for tok in tokens:
         norm = normalize_part_number(tok)
@@ -233,7 +233,7 @@ class MirepuestosPartSpec(models.Model):
             ], order='name desc, id desc', limit=1)
             if rate_rec and rate_rec.rate > 0:
                 return round(rate_rec.rate, 4)
-        raw_param = ICP.get_param('mirepuestos.bcv_rate_ves', '65.00')
+        raw_param = ICP.get_str('mirepuestos.bcv_rate_ves', '65.00')
         try:
             rate_val = float(raw_param)
             if rate_val > 0:
@@ -450,7 +450,7 @@ class MirepuestosPartSpec(models.Model):
         ICP = self.env['ir.config_parameter'].sudo()
         if days_threshold is None:
             try:
-                days_threshold = int(ICP.get_param('mirepuestos.freshness_days_to_confirm', 30))
+                days_threshold = int(ICP.get_int('mirepuestos.freshness_days_to_confirm', 30))
             except (TypeError, ValueError):
                 days_threshold = 30
         days_threshold = max(1, days_threshold)

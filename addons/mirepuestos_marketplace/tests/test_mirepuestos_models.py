@@ -76,14 +76,14 @@ class TestMirepuestosModels(TransactionCase):
             self.vendor.action_mark_basic_verified()
 
         # Agregamos imagen principal -> checklist completo -> aprueba
-        tiny_png = b'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=='
+        tiny_png = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=='
         self.vendor.image_1920 = tiny_png
         self.assertTrue(self.vendor.onboarding_checklist_ok)
         self.vendor.action_mark_basic_verified()
         self.assertEqual(self.vendor.verification_status, 'basic_verified')
 
     def test_04_part_spec_pricing_geo_and_freshness_cron(self):
-        self.env['ir.config_parameter'].sudo().set_param('mirepuestos.bcv_rate_ves', '70.00')
+        self.env['ir.config_parameter'].sudo().set_str('mirepuestos.bcv_rate_ves', '70.00')
         part = self.env['mirepuestos.part.spec'].create({
             'name': 'Filtro de Aceite Corolla Test',
             'vendor_id': self.vendor.id,

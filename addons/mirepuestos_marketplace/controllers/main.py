@@ -78,7 +78,7 @@ class MirepuestosPortalController(http.Controller):
         }
 
     def _get_digitalca_whatsapp_url(self, msg='Hola Digitalca, quiero registrar/verificar mi tienda en mirepuestos.com y conocer Odoo by Digitalca.'):
-        raw = request.env['ir.config_parameter'].sudo().get_param('mirepuestos.digitalca_whatsapp', '+584245675587')
+        raw = request.env['ir.config_parameter'].sudo().get_str('mirepuestos.digitalca_whatsapp', '+584245675587')
         digits = normalize_whatsapp(raw) or '584245675587'
         return f"https://wa.me/{digits}?text={urllib.parse.quote(msg)}"
 
@@ -613,7 +613,7 @@ class MirepuestosPortalController(http.Controller):
                 for fname, mime, raw_bytes in valid_images:
                     att = Attachment.create({
                         'name': fname,
-                        'datas': base64.b64encode(raw_bytes).decode('ascii'),
+                        'raw': raw_bytes,
                         'mimetype': mime,
                         'res_model': 'res.partner',
                         'res_id': vendor.id,
