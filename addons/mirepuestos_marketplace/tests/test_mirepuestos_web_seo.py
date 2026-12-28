@@ -81,11 +81,14 @@ class TestMirepuestosWebSeo(HttpCase):
         self.assertIn('<meta name="robots" content="noindex, follow"/>', re_empty.text)
 
     def test_03_part_detail_geo_jsonld_and_paused_noindex(self):
+        import re
         r = self.url_open(f'/repuesto/{self.part.slug}')
         self.assertEqual(r.status_code, 200)
         self.assertIn('Resumen Técnico Verificable', r.text)
-        self.assertIn('application/ld+json', r.text)
         self.assertIn('04465-12610', r.text)
+        lds = re.findall(r'<script type="application/ld\+json">(.*?)</script>', r.text, re.S)
+        parsed = [json.loads(block.strip()) for block in lds]
+        self.assertTrue(any(p.get('@type') == 'Product' and p.get('mpn') == '04465-12610' for p in parsed))
 
         rp = self.url_open(f'/repuesto/{self.paused_part.slug}')
         self.assertEqual(rp.status_code, 200)

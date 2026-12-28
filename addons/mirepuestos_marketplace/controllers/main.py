@@ -6,6 +6,7 @@ import re
 import urllib.parse
 from xml.sax.saxutils import escape as xml_escape
 
+from markupsafe import Markup
 from odoo import http, _
 from odoo.http import request
 from odoo.addons.mirepuestos_marketplace.models.part_spec import (
@@ -35,6 +36,12 @@ class MirepuestosPortalController(http.Controller):
             return website.domain.rstrip('/')
         return request.httprequest.url_root.rstrip('/')
 
+    def _safe_json_ld(self, raw_json_str):
+        """Marca el JSON-LD como Markup seguro para evitar escape HTML &#34; y prevenir </script>."""
+        if not raw_json_str:
+            return ''
+        return Markup(raw_json_str.replace('</', '<\\/'))
+
     def _build_faq_json_ld(self, faqs):
         if not faqs:
             return ''
@@ -53,7 +60,7 @@ class MirepuestosPortalController(http.Controller):
                 for f in faqs
             ],
         }
-        return json.dumps(data, ensure_ascii=False)
+        return self._safe_json_ld(json.dumps(data, ensure_ascii=False))
 
     def _get_common_facets(self):
         env = request.env
@@ -413,7 +420,7 @@ class MirepuestosPortalController(http.Controller):
             'canonical_url': f"{base_url}/repuesto/{part.slug or part.id}",
             'mp_meta_title': f"{part.name}{' — OEM ' + part.oem_part_number if part.oem_part_number else ''} | mirepuestos.com",
             'mp_meta_description': (part.geo_summary_text or part.name)[:160],
-            'mp_json_ld': part.get_product_json_ld(base_url=base_url),
+            'mp_json_ld': self._safe_json_ld(part.get_product_json_ld(base_url=base_url)),
             'mp_no_index': is_paused,
             'digitalca_wa_url': self._get_digitalca_whatsapp_url(),
         }
@@ -504,7 +511,7 @@ class MirepuestosPortalController(http.Controller):
             'canonical_url': f"{base_url}/tienda/{vendor.vendor_slug or vendor.id}",
             'mp_meta_title': f"{vendor.name} — Tienda Verificada en {vendor.mp_city_id.name or 'Venezuela'} | mirepuestos.com",
             'mp_meta_description': (vendor.vendor_description or f"{vendor.name} (RIF: {vendor.rif or 'en verificación'}). {vendor.payment_methods or 'Contacto directo por WhatsApp.'}")[:160],
-            'mp_json_ld': vendor.get_vendor_json_ld(base_url=base_url),
+            'mp_json_ld': self._safe_json_ld(vendor.get_vendor_json_ld(base_url=base_url)),
             'mp_no_index': vendor.lifecycle_status == 'paused_commercial',
             'digitalca_wa_url': self._get_digitalca_whatsapp_url(),
         }
