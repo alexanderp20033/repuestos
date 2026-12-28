@@ -30,7 +30,7 @@ MAX_UPLOAD_BYTES = 5 * 1024 * 1024  # 5 MB por imagen
 class MirepuestosPortalController(http.Controller):
 
     def _base_url(self):
-        website = request.env['website'].get_current_website()
+        website = getattr(request.env, 'website', None)
         if website and website.domain:
             return website.domain.rstrip('/')
         return request.httprequest.url_root.rstrip('/')
