@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_catalog" name="mirepuestos.com — Búsqueda Facetada">
+        <t t-call="website.layout">
+            <t t-set="additional_title" t-value="mp_meta_title or 'Catálogo — mirepuestos.com'"/>
+            <div id="wrap" class="py-4" style="background:#f4f6fb; min-height:70vh;">
+                <div class="container">
+                    <!-- Breadcrumb -->
+                    <nav aria-label="breadcrumb" class="small mb-2">
+                        <ol class="breadcrumb mb-0">
+                            <li class="breadcrumb-item"><a href="/">Inicio</a></li>
+                            <li class="breadcrumb-item"><a href="/repuestos">Repuestos</a></li>
+                            <li t-if="active_sector_rec" class="breadcrumb-item active"><t t-out="active_sector_rec.name"/></li>
+                            <li t-if="active_state_rec" class="breadcrumb-item active"><t t-out="active_state_rec.name"/></li>
+                            <li t-if="active_city_rec" class="breadcrumb-item active"><t t-out="active_city_rec.name"/></li>
+                            <li t-if="active_brand_rec" class="breadcrumb-item active"><t t-out="active_brand_rec.name"/></li>
+                        </ol>
+                    </nav>
+
+                    <div class="d-flex flex-wrap justify-content-between align-items-end mb-3">
+                        <div>
+                            <h1 class="h3 fw-bold mb-1">
+                                <t t-if="active_sector_rec">Repuestos de <t t-out="active_sector_rec.name"/></t>
+                                <t t-elif="active_brand_rec">Repuestos marca <t t-out="active_brand_rec.name"/></t>
+                                <t t-elif="active_city_rec">Repuestos en <t t-out="active_city_rec.name"/>, <t t-out="active_state_rec.name"/></t>
+                                <t t-elif="active_state_rec">Repuestos en <t t-out="active_state_rec.name"/></t>
+                                <t t-else="">Catálogo técnico de repuestos verificados</t>
+                            </h1>
+                            <p class="small text-muted mb-0" t-if="active_sector_rec and active_sector_rec.seo_description">
+                                <t t-out="active_sector_rec.seo_description"/>
+                            </p>
+                        </div>
+                        <span class="badge bg-primary fs-6"><t t-out="total"/> resultado(s)</span>
+                    </div>
+
+                    <div class="row g-3">
+                        <!-- SIDEBAR FACETAS -->
+                        <div class="col-lg-3">
+                            <form action="/repuestos" method="get" class="mp-filter-panel">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <h2 class="h6 fw-bold mb-0"><i class="fa fa-filter me-1"/> Filtros técnicos</h2>
+                                    <a href="/repuestos" class="small text-decoration-none">Limpiar</a>
+                                </div>
+
+                                <div class="mb-2">
+                                    <label class="form-label small fw-bold mb-1">Buscar pieza / OEM / modelo</label>
+                                    <input type="text" name="q" class="form-control form-control-sm" t-att-value="q" placeholder="Ej. 90915YZZD3, Corolla"/>
+                                </div>
+
+                                <div class="mb-2">
+                                    <label class="form-label small fw-bold mb-1">Sector / Rubro</label>
+                                    <select name="sector" class="form-select form-select-sm">
+                                        <option value="">Todos</option>
+                                        <t t-foreach="sectors" t-as="s">
+                                            <option t-att-value="s.slug" t-att-selected="s.slug == active_sector or s.code == active_sector"><t t-out="s.name"/></option>
+                                        </t>
+                                    </select>
+                                </div>
+
+                                <div class="mb-2">
+                                    <label class="form-label small fw-bold mb-1">Estado</label>
+                                    <select name="state" class="form-select form-select-sm" data-mp-state-select="1" data-mp-city-target="cat_city_select">
+                                        <option value="">Toda Venezuela</option>
+                                        <t t-foreach="states" t-as="st">
+                                            <option t-att-value="st.slug" t-att-data-state-slug="st.slug" t-att-selected="st.slug == active_state"><t t-out="st.name"/></option>
+                                        </t>
+                                    </select>
+                                </div>
+
+                                <div class="mb-2">
+                                    <label class="form-label small fw-bold mb-1">Ciudad</label>
+                                    <select id="cat_city_select" name="city" class="form-select form-select-sm">
+                                        <option value="">Todas</option>
+                                        <t t-foreach="cities" t-as="ct">
+                                            <option t-att-value="ct.slug" t-att-data-state-slug="ct.state_id.slug" t-att-selected="ct.slug == active_city"><t t-out="ct.name"/></option>
+                                        </t>
+                                    </select>
+                                </div>
+
+                                <div class="mb-2">
+                                    <label class="form-label small fw-bold mb-1">Marca del repuesto</label>
+                                    <select name="brand" class="form-select form-select-sm">
+                                        <option value="">Todas</option>
+                                        <t t-foreach="brands" t-as="br">
+                                            <option t-att-value="br.slug" t-att-selected="br.slug == active_brand"><t t-out="br.name"/></option>
+                                        </t>
+                                    </select>
+                                </div>
+
+                                <div class="mb-2">
+                                    <label class="form-label small fw-bold mb-1">Tienda / Proveedor</label>
+                                    <select name="vendor" class="form-select form-select-sm">
+                                        <option value="">Todas</option>
+                                        <t t-foreach="vendors" t-as="vn">
+                                            <option t-att-value="vn.vendor_slug or vn.id" t-att-selected="(vn.vendor_slug or str(vn.id)) == active_vendor"><t t-out="vn.name"/></option>
+                                        </t>
+                                    </select>
+                                </div>
+
+                                <div class="mb-2">
+                                    <div class="form-check">
+                                        <input type="checkbox" name="cashea" value="1" id="f_cashea" class="form-check-input" t-att-checked="cashea"/>
+                                        <label for="f_cashea" class="form-check-label small fw-bold">Acepta Cashea</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input type="checkbox" name="verified" value="1" id="f_verified" class="form-check-input" t-att-checked="verified"/>
+                                        <label for="f_verified" class="form-check-label small fw-bold">Solo tiendas verificadas</label>
+                                    </div>
+                                </div>
+
+                                <div class="mb-2">
+                                    <label class="form-label small fw-bold mb-1">Condición</label>
+                                    <select name="condition" class="form-select form-select-sm">
+                                        <option value="">Cualquiera</option>
+                                        <t t-foreach="conditions" t-as="c">
+                                            <option t-att-value="c[0]" t-att-selected="c[0] == active_condition"><t t-out="c[1]"/></option>
+                                        </t>
+                                    </select>
+                                </div>
+
+                                <hr class="my-2"/>
+                                <div class="small fw-bold text-primary mb-2">Atributos técnicos</div>
+                                <div class="row g-2 mb-2">
+                                    <div class="col-6">
+                                        <input type="number" name="voltage_v" class="form-control form-control-sm" t-att-value="voltage_v" placeholder="Voltaje (V)"/>
+                                    </div>
+                                    <div class="col-6">
+                                        <input type="number" name="btu_capacity" class="form-control form-control-sm" t-att-value="btu_capacity" placeholder="BTU"/>
+                                    </div>
+                                    <div class="col-6">
+                                        <input type="text" name="refrigerant_type" class="form-control form-control-sm" t-att-value="refrigerant_type" placeholder="Gas (R410A)"/>
+                                    </div>
+                                    <div class="col-6">
+                                        <input type="number" step="0.1" name="diameter_mm" class="form-control form-control-sm" t-att-value="diameter_mm" placeholder="Ø mm"/>
+                                    </div>
+                                    <div class="col-6">
+                                        <input type="text" name="thread_spec" class="form-control form-control-sm" t-att-value="thread_spec" placeholder="Rosca"/>
+                                    </div>
+                                    <div class="col-6">
+                                        <input type="text" name="material" class="form-control form-control-sm" t-att-value="material" placeholder="Material"/>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label small fw-bold mb-1">Ordenar por</label>
+                                    <select name="sort" class="form-select form-select-sm">
+                                        <option value="fresh" t-att-selected="sort_by == 'fresh'">Más recientes / frescos</option>
+                                        <option value="price_asc" t-att-selected="sort_by == 'price_asc'">Menor precio USD</option>
+                                        <option value="price_desc" t-att-selected="sort_by == 'price_desc'">Mayor precio USD</option>
+                                    </select>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary btn-sm w-100 fw-bold">Aplicar filtros</button>
+                            </form>
+                        </div>
+
+                        <!-- RESULTADOS -->
+                        <div class="col-lg-9">
+                            <div t-if="not parts" class="bg-white rounded-4 border p-5 text-center">
+                                <i class="fa fa-search fa-3x text-muted mb-3"/>
+                                <h2 class="h5 fw-bold">No encontramos repuestos con esos filtros</h2>
+                                <p class="text-muted small mb-3">Prueba quitar el filtro de ciudad, buscar el número OEM sin guiones o revisar las tiendas verificadas directamente.</p>
+                                <a href="/repuestos" class="btn btn-outline-primary btn-sm me-2">Ver todo el catálogo</a>
+                                <a href="/tiendas" class="btn btn-primary btn-sm">Directorio de Tiendas</a>
+                            </div>
+
+                            <div class="row g-3" t-if="parts">
+                                <t t-foreach="parts" t-as="part">
+                                    <div class="col-12 col-sm-6 col-xl-4">
+                                        <div class="mp-part-card">
+                                            <a t-attf-href="/repuesto/#{part.slug or part.id}" class="mp-part-img text-decoration-none">
+                                                <img t-if="part.image_1920" t-attf-src="/web/image/mirepuestos.part.spec/#{part.id}/image_1920" t-att-alt="part.name" loading="lazy"/>
+                                                <i t-else="" class="fa fa-cogs fa-3x text-muted"/>
+                                            </a>
+                                            <div class="p-3 d-flex flex-column flex-grow-1">
+                                                <div class="d-flex flex-wrap gap-1 mb-2">
+                                                    <span t-if="part.vendor_accepts_cashea" class="mp-badge-cashea">Cashea</span>
+                                                    <span t-if="part.vendor_verification_status == 'premium_verified'" class="mp-badge-premium">Premium</span>
+                                                    <span t-elif="part.vendor_verification_status == 'basic_verified'" class="mp-badge-verified">Verificada</span>
+                                                    <span t-if="part.lifecycle_status == 'to_confirm'" class="badge bg-warning text-dark">Confirmar frescura</span>
+                                                </div>
+                                                <a t-attf-href="/repuesto/#{part.slug or part.id}" class="fw-bold text-dark text-decoration-none mb-1">
+                                                    <t t-out="part.name"/>
+                                                </a>
+                                                <div class="small text-muted mb-2">
+                                                    <t t-if="part.oem_part_number">OEM: <code class="text-dark"><t t-out="part.oem_part_number"/></code></t>
+                                                    <t t-if="part.part_brand_id"> · <t t-out="part.part_brand_id.name"/></t>
+                                                </div>
+                                                <div class="small text-secondary mb-2" t-if="part.compatible_models or part.compatible_makes">
+                                                    <i class="fa fa-car me-1"/><t t-out="part.compatible_makes or ''"/> <t t-out="part.compatible_models or ''"/>
+                                                </div>
+                                                <div class="mt-auto">
+                                                    <div class="mp-price-usd" t-if="part.price_usd_ref">$<t t-out="'%.2f' % part.price_usd_ref"/> USD</div>
+                                                    <div class="mp-price-ves" t-if="part.price_ves_ref">≈ Bs. <t t-out="'%.2f' % part.price_ves_ref"/></div>
+                                                    <div class="small text-muted mt-1 mb-2">
+                                                        <strong><a t-attf-href="/tienda/#{part.vendor_id.vendor_slug or part.vendor_id.id}" class="text-decoration-none"><t t-out="part.vendor_id.name"/></a></strong>
+                                                        · <t t-out="part.vendor_city_id.name or part.vendor_state_id.name or 'Venezuela'"/>
+                                                    </div>
+                                                    <a t-attf-href="/mirepuestos/wa/#{part.id}" class="mp-btn-whatsapp w-100 btn-sm">
+                                                        <i class="fa fa-whatsapp fa-lg"/> Consultar por WhatsApp
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </t>
+                            </div>
+
+                            <!-- FAQs del sector (SEO / GEO) -->
+                            <div class="mt-4 bg-white rounded-4 border p-4" t-if="active_sector_rec and active_sector_rec.faq_ids">
+                                <h2 class="h5 fw-bold mb-3">Preguntas frecuentes sobre <t t-out="active_sector_rec.name"/></h2>
+                                <t t-foreach="active_sector_rec.faq_ids.filtered('active')" t-as="faq">
+                                    <div class="mb-3">
+                                        <h3 class="h6 fw-bold text-primary mb-1"><t t-out="faq.question"/></h3>
+                                        <p class="small text-secondary mb-0"><t t-out="faq.answer"/></p>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

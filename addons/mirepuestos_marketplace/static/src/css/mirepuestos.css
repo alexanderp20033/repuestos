@@ -1,0 +1,179 @@
+/* mirepuestos.com — Mobile-first / PWA Marketplace Theme */
+:root {
+    --mp-primary: #0b3d91;
+    --mp-primary-dark: #072a66;
+    --mp-accent: #ff7a00;
+    --mp-whatsapp: #25d366;
+    --mp-cashea: #facc15;
+    --mp-bg: #f4f6fb;
+    --mp-text: #1e293b;
+    --mp-muted: #64748b;
+    --mp-border: #e2e8f0;
+}
+
+.mp-hero {
+    background: linear-gradient(135deg, #072a66 0%, #0b3d91 58%, #1558c0 100%);
+    color: #fff;
+    padding: 3.2rem 0 2.6rem;
+    border-bottom: 4px solid var(--mp-accent);
+}
+
+.mp-hero-pitch {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    padding: 0.45rem 1.1rem;
+    font-size: 0.92rem;
+    display: inline-block;
+    backdrop-filter: blur(4px);
+}
+
+.mp-search-box {
+    background: #fff;
+    border-radius: 16px;
+    padding: 0.9rem;
+    box-shadow: 0 18px 40px rgba(7, 42, 102, 0.25);
+}
+
+.mp-sector-card {
+    background: #fff;
+    border: 1px solid var(--mp-border);
+    border-radius: 14px;
+    padding: 1.1rem;
+    text-decoration: none;
+    color: var(--mp-text);
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.mp-sector-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+    border-color: var(--mp-primary);
+    color: var(--mp-primary);
+}
+
+.mp-sector-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #eff6ff;
+    color: var(--mp-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    margin-bottom: 0.7rem;
+}
+
+.mp-part-card, .mp-vendor-card {
+    background: #fff;
+    border: 1px solid var(--mp-border);
+    border-radius: 14px;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.16s ease, transform 0.16s ease;
+}
+
+.mp-part-card:hover, .mp-vendor-card:hover {
+    box-shadow: 0 12px 26px rgba(15, 23, 42, 0.09);
+    transform: translateY(-2px);
+}
+
+.mp-part-img {
+    height: 185px;
+    background: #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.mp-part-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.mp-badge-cashea {
+    background: var(--mp-cashea);
+    color: #111827;
+    font-weight: 700;
+    font-size: 0.72rem;
+    padding: 0.22rem 0.55rem;
+    border-radius: 999px;
+}
+
+.mp-badge-verified {
+    background: #dcfce7;
+    color: #166534;
+    font-weight: 700;
+    font-size: 0.72rem;
+    padding: 0.22rem 0.55rem;
+    border-radius: 999px;
+}
+
+.mp-badge-premium {
+    background: #fef3c7;
+    color: #92400e;
+    font-weight: 700;
+    font-size: 0.72rem;
+    padding: 0.22rem 0.55rem;
+    border-radius: 999px;
+}
+
+.mp-btn-whatsapp {
+    background: var(--mp-whatsapp);
+    color: #fff !important;
+    border: none;
+    font-weight: 700;
+    border-radius: 10px;
+    padding: 0.6rem 1rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+}
+
+.mp-btn-whatsapp:hover {
+    background: #1ebe5d;
+    color: #fff !important;
+}
+
+.mp-geo-box {
+    background: #f8fafc;
+    border-left: 4px solid var(--mp-primary);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+}
+
+.mp-b2b-banner {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 2rem;
+}
+
+.mp-price-usd {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--mp-primary-dark);
+}
+
+.mp-price-ves {
+    font-size: 0.85rem;
+    color: var(--mp-muted);
+}
+
+.mp-filter-panel {
+    background: #fff;
+    border: 1px solid var(--mp-border);
+    border-radius: 14px;
+    padding: 1.1rem;
+}

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_mirepuestos" model="ir.ui.view">
+        <field name="name">res.partner.form.mirepuestos</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_vendor_parts" type="object" class="oe_stat_button" icon="fa-cogs" invisible="not is_mirepuestos_vendor">
+                    <field name="part_spec_count" widget="statinfo" string="Repuestos"/>
+                </button>
+                <button name="action_view_vendor_leads" type="object" class="oe_stat_button" icon="fa-whatsapp" invisible="not is_mirepuestos_vendor">
+                    <field name="lead_click_count" widget="statinfo" string="Clics WA"/>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="MiRepuestos.com" name="mirepuestos_vendor">
+                    <div class="alert alert-warning mb-3" invisible="not is_mirepuestos_vendor or onboarding_checklist_ok">
+                        <strong>Checklist incompleto para verificación:</strong>
+                        Faltan: <field name="onboarding_missing_items" readonly="1"/>
+                    </div>
+                    <div class="alert alert-success mb-3" invisible="not is_mirepuestos_vendor or not onboarding_checklist_ok">
+                        <strong>Checklist completo:</strong> La tienda cumple todos los requisitos de verificación.
+                    </div>
+                    <div class="mb-3" invisible="not is_mirepuestos_vendor">
+                        <button name="action_mark_basic_verified" type="object" string="Aprobar Verificación Básica" class="btn-primary me-2" invisible="verification_status != 'pending'"/>
+                        <button name="action_mark_premium_verified" type="object" string="Aprobar Verificada Premium" class="btn-warning" invisible="verification_status == 'premium_verified'"/>
+                    </div>
+                    <group>
+                        <group string="Identidad y Verificación">
+                            <field name="is_mirepuestos_vendor"/>
+                            <field name="rif" placeholder="J-40856375-4"/>
+                            <field name="vendor_slug"/>
+                            <field name="verification_status"/>
+                            <field name="lifecycle_status"/>
+                            <field name="is_indexable"/>
+                            <field name="onboarding_checklist_ok"/>
+                        </group>
+                        <group string="Ubicación y Contacto Rápido">
+                            <field name="mp_state_id"/>
+                            <field name="mp_city_id" domain="[('state_id', '=', mp_state_id)]"/>
+                            <field name="whatsapp_number"/>
+                            <field name="business_hours"/>
+                            <field name="local_video_url" widget="url"/>
+                            <field name="odoo_synced"/>
+                            <field name="wants_odoo_digitalca"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Pagos y Financiamiento">
+                            <field name="accepts_cashea"/>
+                            <field name="payment_method_ids" widget="many2many_tags"/>
+                            <field name="payment_methods" readonly="1"/>
+                        </group>
+                        <group string="Sectores y Marcas que Vende">
+                            <field name="sector_ids" widget="many2many_tags"/>
+                            <field name="brand_ids" widget="many2many_tags"/>
+                            <field name="other_brands_text" placeholder="Otras marcas separadas por coma"/>
+                        </group>
+                    </group>
+                    <group string="Evidencia Visual y Descripción">
+                        <field name="facade_photo_ids" widget="many2many_binary"/>
+                        <field name="vendor_description"/>
+                        <field name="social_links"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_mirepuestos_vendor_list" model="ir.ui.view">
+        <field name="name">mirepuestos.vendor.list</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <list string="Tiendas MiRepuestos">
+                <field name="name"/>
+                <field name="rif"/>
+                <field name="mp_state_id"/>
+                <field name="mp_city_id"/>
+                <field name="verification_status" widget="badge"/>
+                <field name="accepts_cashea"/>
+                <field name="payment_methods"/>
+                <field name="onboarding_checklist_ok"/>
+                <field name="lifecycle_status" widget="badge"/>
+                <field name="part_spec_count"/>
+                <field name="lead_click_count"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_mirepuestos_vendors" model="ir.actions.act_window">
+        <field name="name">Tiendas y Proveedores</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('is_mirepuestos_vendor', '=', True)]</field>
+        <field name="context">{'default_is_mirepuestos_vendor': True, 'default_is_company': True}</field>
+    </record>
+</odoo>

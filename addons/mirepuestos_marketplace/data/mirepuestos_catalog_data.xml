@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- ═══ 8 SECTORES DEL MARKETPLACE ═══ -->
+        <record id="sector_automotive" model="mirepuestos.sector">
+            <field name="name">Automotriz</field>
+            <field name="code">automotive</field>
+            <field name="slug">automotriz</field>
+            <field name="sequence">10</field>
+            <field name="icon_class">fa-car</field>
+            <field name="short_description">Motor, frenos, suspensión, tren delantero, electricidad y filtros.</field>
+            <field name="seo_description">Repuestos automotrices nuevos OEM, reemplazos certificados e importados en Barquisimeto, Cabudare y toda Venezuela con tiendas verificadas por RIF y contacto directo por WhatsApp.</field>
+        </record>
+        <record id="sector_motos" model="mirepuestos.sector">
+            <field name="name">Motos</field>
+            <field name="code">motos</field>
+            <field name="slug">motos</field>
+            <field name="sequence">20</field>
+            <field name="icon_class">fa-motorcycle</field>
+            <field name="short_description">Kits de arrastre, pistones, carburadores, cauchos, frenos y sistema eléctrico.</field>
+            <field name="seo_description">Catálogo técnico de repuestos para motos Bera, Empire, Suzuki, Yamaha y Honda en Lara y Venezuela, con precios referenciales en USD y bolívares y opción de Cashea.</field>
+        </record>
+        <record id="sector_refrigeration" model="mirepuestos.sector">
+            <field name="name">Refrigeración y A/A</field>
+            <field name="code">refrigeration</field>
+            <field name="slug">refrigeracion</field>
+            <field name="sequence">30</field>
+            <field name="icon_class">fa-snowflake-o</field>
+            <field name="short_description">Compresores, gases refrigerantes, capacitores, tarjetas, evaporadores y tuberías.</field>
+            <field name="seo_description">Repuestos de refrigeración doméstica, comercial e industrial y aires acondicionados split o centrales en Venezuela: BTU, voltaje, tipo de refrigerante y tiendas verificadas.</field>
+        </record>
+        <record id="sector_white_goods" model="mirepuestos.sector">
+            <field name="name">Línea Blanca</field>
+            <field name="code">white_goods</field>
+            <field name="slug">linea-blanca</field>
+            <field name="sequence">40</field>
+            <field name="icon_class">fa-plug</field>
+            <field name="short_description">Neveras, lavadoras, secadoras, cocinas, bombas de desagüe y resistencias.</field>
+            <field name="seo_description">Repuestos verificados para lavadoras, neveras, cocinas y secadoras en Barquisimeto, Cabudare y Venezuela. Filtra por voltaje, capacidad y número de parte.</field>
+        </record>
+        <record id="sector_brown_goods" model="mirepuestos.sector">
+            <field name="name">Línea Marrón</field>
+            <field name="code">brown_goods</field>
+            <field name="slug">linea-marron</field>
+            <field name="sequence">50</field>
+            <field name="icon_class">fa-television</field>
+            <field name="short_description">Televisores, fuentes, tiras LED, tarjetas main, audio y electrónica.</field>
+            <field name="seo_description">Componentes y repuestos para televisores LED/Smart TV, equipos de sonido y fuentes conmutadas ofrecidos por tiendas verificadas en Venezuela.</field>
+        </record>
+        <record id="sector_agricultural" model="mirepuestos.sector">
+            <field name="name">Agrícola y Maquinaria</field>
+            <field name="code">agricultural</field>
+            <field name="slug">agricola</field>
+            <field name="sequence">60</field>
+            <field name="icon_class">fa-wrench</field>
+            <field name="short_description">Tractores, bombas de riego, filtros pesados, correas y repuestos diesel.</field>
+            <field name="seo_description">Repuestos agrícolas y de maquinaria pesada en el eje centro-occidental (Lara, Portuguesa, Yaracuy) y toda Venezuela con atención directa de proveedores verificados.</field>
+        </record>
+        <record id="sector_hardware_bearings" model="mirepuestos.sector">
+            <field name="name">Ferretería y Rodamientos</field>
+            <field name="code">hardware_bearings</field>
+            <field name="slug">ferreteria-rodamientos</field>
+            <field name="sequence">70</field>
+            <field name="icon_class">fa-cog</field>
+            <field name="short_description">Rodamientos, estoperas, chumaceras, tornillería, mangueras y sellos.</field>
+            <field name="seo_description">Rodamientos industriales y automotrices, estoperas, chumaceras y tornillería técnica con filtros por diámetro en mm/pulgadas, longitud, rosca y material.</field>
+        </record>
+        <record id="sector_workshops" model="mirepuestos.sector">
+            <field name="name">Talleres y Servicios</field>
+            <field name="code">workshops</field>
+            <field name="slug">talleres</field>
+            <field name="sequence">80</field>
+            <field name="icon_class">fa-medkit</field>
+            <field name="short_description">Talleres mecánicos, rectificadoras, refrigeración, electrónica y servicios técnicos.</field>
+            <field name="seo_description">Directorio de talleres y centros técnicos verificados en Barquisimeto, Cabudare y Venezuela listos para cotizar por WhatsApp.</field>
+        </record>
+
+        <!-- ═══ FAQs SEO / GEO POR SECTOR ═══ -->
+        <record id="faq_auto_1" model="mirepuestos.sector.faq">
+            <field name="sector_id" ref="sector_automotive"/>
+            <field name="sequence">1</field>
+            <field name="question">¿Cómo verifican las tiendas de repuestos automotrices en mirepuestos.com?</field>
+            <field name="answer">Cada tienda pasa por revisión de RIF venezolano, dirección física, foto real de fachada y número de WhatsApp corporativo antes de recibir la insignia de empresa verificada.</field>
+        </record>
+        <record id="faq_auto_2" model="mirepuestos.sector.faq">
+            <field name="sector_id" ref="sector_automotive"/>
+            <field name="sequence">2</field>
+            <field name="question">¿Puedo buscar un repuesto por número de parte OEM sin guiones ni espacios?</field>
+            <field name="answer">Sí. mirepuestos.com normaliza automáticamente cada código OEM y sus referencias cruzadas para que encuentres equivalencias aunque escribas el código con o sin guiones.</field>
+        </record>
+        <record id="faq_auto_3" model="mirepuestos.sector.faq">
+            <field name="sector_id" ref="sector_automotive"/>
+            <field name="sequence">3</field>
+            <field name="question">¿mirepuestos.com cobra comisión por cada venta?</field>
+            <field name="answer">No. El contacto es directo con la tienda verificada por WhatsApp y la verificación inicial es gratuita, sin comisiones por publicación ni por cierre de venta.</field>
+        </record>
+        <record id="faq_motos_1" model="mirepuestos.sector.faq">
+            <field name="sector_id" ref="sector_motos"/>
+            <field name="sequence">1</field>
+            <field name="question">¿Hay tiendas de repuestos de motos que acepten Cashea en Barquisimeto y Cabudare?</field>
+            <field name="answer">Sí. Puedes activar el filtro "Acepta Cashea" dentro del sector Motos y elegir el estado Lara para ver únicamente tiendas verificadas que ofrecen financiamiento en cuotas.</field>
+        </record>
+        <record id="faq_ref_1" model="mirepuestos.sector.faq">
+            <field name="sector_id" ref="sector_refrigeration"/>
+            <field name="sequence">1</field>
+            <field name="question">¿Qué filtros técnicos puedo usar para repuestos de refrigeración y aire acondicionado?</field>
+            <field name="answer">Puedes filtrar y comparar voltaje (V), frecuencia (Hz), capacidad en BTU, tipo de refrigerante (R134a, R410A, R22, R600a), medidas y equivalencias cruzadas.</field>
+        </record>
+        <record id="faq_wb_1" model="mirepuestos.sector.faq">
+            <field name="sector_id" ref="sector_white_goods"/>
+            <field name="sequence">1</field>
+            <field name="question">¿Cómo confirmo que un repuesto de línea blanca sigue disponible al precio publicado?</field>
+            <field name="answer">Cada ficha muestra la fecha de última actualización de precio, la moneda/tasa de referencia (USD y bolívares BCV) y el botón de WhatsApp directo a la tienda.</field>
+        </record>
+        <record id="faq_hb_1" model="mirepuestos.sector.faq">
+            <field name="sector_id" ref="sector_hardware_bearings"/>
+            <field name="sequence">1</field>
+            <field name="question">¿Se pueden buscar rodamientos y tornillería por medida en milímetros o pulgadas?</field>
+            <field name="answer">Sí. Las fichas técnicas almacenan diámetro en mm y pulgadas, longitud en mm, especificación de rosca y material para comparar piezas exactas entre proveedores.</field>
+        </record>
+        <record id="faq_ag_1" model="mirepuestos.sector.faq">
+            <field name="sector_id" ref="sector_agricultural"/>
+            <field name="sequence">1</field>
+            <field name="question">¿Cubren proveedores agrícolas del eje centro-occidental de Venezuela?</field>
+            <field name="answer">Sí. El despliegue inicial prioriza Lara (Barquisimeto, Cabudare, Carora, El Tocuyo y Quíbor), Yaracuy y Portuguesa, escalando progresivamente al resto del país.</field>
+        </record>
+
+        <!-- ═══ MÉTODOS DE PAGO ═══ -->
+        <record id="pay_cashea" model="mirepuestos.payment.method">
+            <field name="name">Cashea</field>
+            <field name="code">cashea</field>
+            <field name="sequence">10</field>
+            <field name="badge_color">warning</field>
+            <field name="is_installment">True</field>
+        </record>
+        <record id="pay_pago_movil" model="mirepuestos.payment.method">
+            <field name="name">Pago Móvil</field>
+            <field name="code">pago_movil</field>
+            <field name="sequence">20</field>
+            <field name="badge_color">info</field>
+        </record>
+        <record id="pay_zelle" model="mirepuestos.payment.method">
+            <field name="name">Zelle</field>
+            <field name="code">zelle</field>
+            <field name="sequence">30</field>
+            <field name="badge_color">primary</field>
+        </record>
+        <record id="pay_binance" model="mirepuestos.payment.method">
+            <field name="name">Binance Pay (USDT)</field>
+            <field name="code">binance</field>
+            <field name="sequence">40</field>
+            <field name="badge_color">dark</field>
+        </record>
+        <record id="pay_efectivo_usd" model="mirepuestos.payment.method">
+            <field name="name">Efectivo USD</field>
+            <field name="code">cash_usd</field>
+            <field name="sequence">50</field>
+            <field name="badge_color">success</field>
+        </record>
+        <record id="pay_transferencia_ves" model="mirepuestos.payment.method">
+            <field name="name">Transferencia Bancaria Bs</field>
+            <field name="code">transfer_ves</field>
+            <field name="sequence">60</field>
+            <field name="badge_color">secondary</field>
+        </record>
+        <record id="pay_punto_venta" model="mirepuestos.payment.method">
+            <field name="name">Punto de Venta (Débito/Crédito)</field>
+            <field name="code">pos_card</field>
+            <field name="sequence">70</field>
+            <field name="badge_color">secondary</field>
+        </record>
+
+        <!-- ═══ ESTADOS Y CIUDADES (FOCO LARA + CENTRO-OCCIDENTE + PRINCIPALES) ═══ -->
+        <record id="state_lara" model="mirepuestos.venezuela.state">
+            <field name="name">Lara</field>
+            <field name="slug">lara</field>
+            <field name="sequence">1</field>
+            <field name="is_priority">True</field>
+        </record>
+        <record id="city_barquisimeto" model="mirepuestos.venezuela.city">
+            <field name="name">Barquisimeto</field>
+            <field name="slug">barquisimeto</field>
+            <field name="state_id" ref="state_lara"/>
+            <field name="sequence">1</field>
+            <field name="is_priority">True</field>
+        </record>
+        <record id="city_cabudare" model="mirepuestos.venezuela.city">
+            <field name="name">Cabudare</field>
+            <field name="slug">cabudare</field>
+            <field name="state_id" ref="state_lara"/>
+            <field name="sequence">2</field>
+            <field name="is_priority">True</field>
+        </record>
+        <record id="city_carora" model="mirepuestos.venezuela.city">
+            <field name="name">Carora</field>
+            <field name="slug">carora</field>
+            <field name="state_id" ref="state_lara"/>
+            <field name="sequence">3</field>
+            <field name="is_priority">True</field>
+        </record>
+        <record id="city_el_tocuyo" model="mirepuestos.venezuela.city">
+            <field name="name">El Tocuyo</field>
+            <field name="slug">el-tocuyo</field>
+            <field name="state_id" ref="state_lara"/>
+            <field name="sequence">4</field>
+        </record>
+        <record id="city_quibor" model="mirepuestos.venezuela.city">
+            <field name="name">Quíbor</field>
+            <field name="slug">quibor</field>
+            <field name="state_id" ref="state_lara"/>
+            <field name="sequence">5</field>
+        </record>
+
+        <record id="state_yaracuy" model="mirepuestos.venezuela.state">
+            <field name="name">Yaracuy</field>
+            <field name="slug">yaracuy</field>
+            <field name="sequence">2</field>
+            <field name="is_priority">True</field>
+        </record>
+        <record id="city_san_felipe" model="mirepuestos.venezuela.city">
+            <field name="name">San Felipe</field>
+            <field name="slug">san-felipe</field>
+            <field name="state_id" ref="state_yaracuy"/>
+            <field name="sequence">1</field>
+        </record>
+
+        <record id="state_portuguesa" model="mirepuestos.venezuela.state">
+            <field name="name">Portuguesa</field>
+            <field name="slug">portuguesa</field>
+            <field name="sequence">3</field>
+            <field name="is_priority">True</field>
+        </record>
+        <record id="city_acarigua" model="mirepuestos.venezuela.city">
+            <field name="name">Acarigua</field>
+            <field name="slug">acarigua</field>
+            <field name="state_id" ref="state_portuguesa"/>
+            <field name="sequence">1</field>
+        </record>
+        <record id="city_araure" model="mirepuestos.venezuela.city">
+            <field name="name">Araure</field>
+            <field name="slug">araure</field>
+            <field name="state_id" ref="state_portuguesa"/>
+            <field name="sequence">2</field>
+        </record>
+
+        <record id="state_carabobo" model="mirepuestos.venezuela.state">
+            <field name="name">Carabobo</field>
+            <field name="slug">carabobo</field>
+            <field name="sequence">10</field>
+        </record>
+        <record id="city_valencia" model="mirepuestos.venezuela.city">
+            <field name="name">Valencia</field>
+            <field name="slug">valencia</field>
+            <field name="state_id" ref="state_carabobo"/>
+            <field name="sequence">1</field>
+        </record>
+
+        <record id="state_distrito_capital" model="mirepuestos.venezuela.state">
+            <field name="name">Distrito Capital</field>
+            <field name="slug">distrito-capital</field>
+            <field name="sequence">15</field>
+        </record>
+        <record id="city_caracas" model="mirepuestos.venezuela.city">
+            <field name="name">Caracas</field>
+            <field name="slug">caracas</field>
+            <field name="state_id" ref="state_distrito_capital"/>
+            <field name="sequence">1</field>
+        </record>
+
+        <record id="state_zulia" model="mirepuestos.venezuela.state">
+            <field name="name">Zulia</field>
+            <field name="slug">zulia</field>
+            <field name="sequence">20</field>
+        </record>
+        <record id="city_maracaibo" model="mirepuestos.venezuela.city">
+            <field name="name">Maracaibo</field>
+            <field name="slug">maracaibo</field>
+            <field name="state_id" ref="state_zulia"/>
+            <field name="sequence">1</field>
+        </record>
+
+        <record id="state_aragua" model="mirepuestos.venezuela.state">
+            <field name="name">Aragua</field>
+            <field name="slug">aragua</field>
+            <field name="sequence">25</field>
+        </record>
+        <record id="city_maracay" model="mirepuestos.venezuela.city">
+            <field name="name">Maracay</field>
+            <field name="slug">maracay</field>
+            <field name="state_id" ref="state_aragua"/>
+            <field name="sequence">1</field>
+        </record>
+
+        <!-- ═══ MARCAS PRINCIPALES DE REPUESTOS Y EQUIPOS ═══ -->
+        <record id="brand_denso" model="mirepuestos.part.brand">
+            <field name="name">Denso</field>
+            <field name="slug">denso</field>
+            <field name="country_origin">Japón</field>
+            <field name="is_featured">True</field>
+            <field name="sector_ids" eval="[(6, 0, [ref('sector_automotive'), ref('sector_refrigeration')])]"/>
+        </record>
+        <record id="brand_bosch" model="mirepuestos.part.brand">
+            <field name="name">Bosch</field>
+            <field name="slug">bosch</field>
+            <field name="country_origin">Alemania</field>
+            <field name="is_featured">True</field>
+            <field name="sector_ids" eval="[(6, 0, [ref('sector_automotive'), ref('sector_white_goods'), ref('sector_hardware_bearings')])]"/>
+        </record>
+        <record id="brand_skf" model="mirepuestos.part.brand">
+            <field name="name">SKF</field>
+            <field name="slug">skf</field>
+            <field name="country_origin">Suecia</field>
+            <field name="is_featured">True</field>
+            <field name="sector_ids" eval="[(6, 0, [ref('sector_hardware_bearings'), ref('sector_automotive'), ref('sector_agricultural')])]"/>
+        </record>
+        <record id="brand_toyota" model="mirepuestos.part.brand">
+            <field name="name">Toyota Genuine</field>
+            <field name="slug">toyota-genuine</field>
+            <field name="country_origin">Japón</field>
+            <field name="is_featured">True</field>
+            <field name="sector_ids" eval="[(6, 0, [ref('sector_automotive')])]"/>
+        </record>
+        <record id="brand_bera" model="mirepuestos.part.brand">
+            <field name="name">Bera</field>
+            <field name="slug">bera</field>
+            <field name="country_origin">Venezuela / China</field>
+            <field name="is_featured">True</field>
+            <field name="sector_ids" eval="[(6, 0, [ref('sector_motos')])]"/>
+        </record>
+        <record id="brand_empire" model="mirepuestos.part.brand">
+            <field name="name">Empire Keeway</field>
+            <field name="slug">empire-keeway</field>
+            <field name="country_origin">Venezuela / China</field>
+            <field name="is_featured">True</field>
+            <field name="sector_ids" eval="[(6, 0, [ref('sector_motos')])]"/>
+        </record>
+        <record id="brand_embraco" model="mirepuestos.part.brand">
+            <field name="name">Embraco</field>
+            <field name="slug">embraco</field>
+            <field name="country_origin">Brasil</field>
+            <field name="is_featured">True</field>
+            <field name="sector_ids" eval="[(6, 0, [ref('sector_refrigeration'), ref('sector_white_goods')])]"/>
+        </record>
+        <record id="brand_samsung" model="mirepuestos.part.brand">
+            <field name="name">Samsung</field>
+            <field name="slug">samsung</field>
+            <field name="country_origin">Corea del Sur</field>
+            <field name="is_featured">True</field>
+            <field name="sector_ids" eval="[(6, 0, [ref('sector_white_goods'), ref('sector_brown_goods'), ref('sector_refrigeration')])]"/>
+        </record>
+        <record id="brand_lg" model="mirepuestos.part.brand">
+            <field name="name">LG</field>
+            <field name="slug">lg</field>
+            <field name="country_origin">Corea del Sur</field>
+            <field name="is_featured">True</field>
+            <field name="sector_ids" eval="[(6, 0, [ref('sector_white_goods'), ref('sector_brown_goods'), ref('sector_refrigeration')])]"/>
+        </record>
+        <record id="brand_ngk" model="mirepuestos.part.brand">
+            <field name="name">NGK</field>
+            <field name="slug">ngk</field>
+            <field name="country_origin">Japón</field>
+            <field name="is_featured">True</field>
+            <field name="sector_ids" eval="[(6, 0, [ref('sector_automotive'), ref('sector_motos')])]"/>
+        </record>
+        <record id="brand_timken" model="mirepuestos.part.brand">
+            <field name="name">Timken</field>
+            <field name="slug">timken</field>
+            <field name="country_origin">EE.UU.</field>
+            <field name="sector_ids" eval="[(6, 0, [ref('sector_hardware_bearings'), ref('sector_agricultural')])]"/>
+        </record>
+        <record id="brand_john_deere" model="mirepuestos.part.brand">
+            <field name="name">John Deere</field>
+            <field name="slug">john-deere</field>
+            <field name="country_origin">EE.UU.</field>
+            <field name="sector_ids" eval="[(6, 0, [ref('sector_agricultural')])]"/>
+        </record>
+    </data>
+</odoo>

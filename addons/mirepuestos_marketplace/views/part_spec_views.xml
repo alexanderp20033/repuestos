@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_mirepuestos_part_spec_list" model="ir.ui.view">
+        <field name="name">mirepuestos.part.spec.list</field>
+        <field name="model">mirepuestos.part.spec</field>
+        <field name="arch" type="xml">
+            <list string="Catálogo Técnico de Repuestos">
+                <field name="name"/>
+                <field name="oem_part_number"/>
+                <field name="part_brand_id"/>
+                <field name="sector"/>
+                <field name="vendor_id"/>
+                <field name="vendor_city_id"/>
+                <field name="vendor_accepts_cashea"/>
+                <field name="price_usd_ref"/>
+                <field name="price_ves_ref"/>
+                <field name="stock_status" widget="badge"/>
+                <field name="lifecycle_status" widget="badge"
+                       decoration-success="lifecycle_status == 'active'"
+                       decoration-warning="lifecycle_status == 'to_confirm'"
+                       decoration-danger="lifecycle_status == 'paused_commercial'"/>
+                <field name="last_price_update"/>
+                <field name="lead_click_count"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_mirepuestos_part_spec_form" model="ir.ui.view">
+        <field name="name">mirepuestos.part.spec.form</field>
+        <field name="model">mirepuestos.part.spec</field>
+        <field name="arch" type="xml">
+            <form string="Ficha Técnica de Repuesto">
+                <header>
+                    <button name="action_confirm_price_now" type="object" string="Confirmar Precio Hoy" class="btn-primary"/>
+                    <button name="action_pause_commercial" type="object" string="Pausar (noindex)" class="btn-secondary" invisible="lifecycle_status == 'paused_commercial'"/>
+                    <field name="lifecycle_status" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <field name="image_1920" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Ej: Filtro de Aceite Toyota Corolla 1.8L"/></h1>
+                    </div>
+                    <group>
+                        <group string="Identificación Técnica / OEM">
+                            <field name="oem_part_number"/>
+                            <field name="part_number_normalized" readonly="1"/>
+                            <field name="part_brand_id"/>
+                            <field name="condition"/>
+                            <field name="sector"/>
+                            <field name="slug"/>
+                            <field name="is_published"/>
+                            <field name="is_indexable"/>
+                        </group>
+                        <group string="Tienda, Precio y Frescura">
+                            <field name="vendor_id"/>
+                            <field name="product_tmpl_id"/>
+                            <field name="price_usd_ref"/>
+                            <field name="price_ves_ref"/>
+                            <field name="rate_source"/>
+                            <field name="bcv_rate_used" readonly="1"/>
+                            <field name="stock_status"/>
+                            <field name="last_price_update"/>
+                            <field name="lead_click_count"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Compatibilidad y Equivalencias">
+                            <group>
+                                <group>
+                                    <field name="compatible_makes"/>
+                                    <field name="compatible_models"/>
+                                    <field name="year_from"/>
+                                    <field name="year_to"/>
+                                    <field name="engine_or_chassis"/>
+                                </group>
+                                <group>
+                                    <field name="cross_references" placeholder="90915-YZZD3, W712/80, PH3614"/>
+                                    <field name="cross_references_normalized" readonly="1"/>
+                                    <field name="short_summary"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Atributos Técnicos Tipados">
+                            <group>
+                                <group string="Dimensiones y Material">
+                                    <field name="diameter_mm"/>
+                                    <field name="diameter_in"/>
+                                    <field name="length_mm"/>
+                                    <field name="thread_spec"/>
+                                    <field name="material"/>
+                                </group>
+                                <group string="Eléctrico / Refrigeración / Capacidad">
+                                    <field name="voltage_v"/>
+                                    <field name="frequency_hz"/>
+                                    <field name="btu_capacity"/>
+                                    <field name="refrigerant_type"/>
+                                    <field name="capacity_liters_kg"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Resumen Técnico Verificable (GEO)">
+                            <field name="geo_summary_text" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_mirepuestos_part_spec_search" model="ir.ui.view">
+        <field name="name">mirepuestos.part.spec.search</field>
+        <field name="model">mirepuestos.part.spec</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Repuestos">
+                <field name="name"/>
+                <field name="oem_part_number"/>
+                <field name="part_number_normalized"/>
+                <field name="cross_references"/>
+                <field name="vendor_id"/>
+                <field name="part_brand_id"/>
+                <filter name="active_only" string="Activos" domain="[('lifecycle_status', '=', 'active')]"/>
+                <filter name="to_confirm" string="Por Confirmar Frescura" domain="[('lifecycle_status', '=', 'to_confirm')]"/>
+                <filter name="paused" string="Pausados (noindex)" domain="[('lifecycle_status', '=', 'paused_commercial')]"/>
+                <filter name="cashea" string="Acepta Cashea" domain="[('vendor_accepts_cashea', '=', True)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_product_template_form_mirepuestos" model="ir.ui.view">
+        <field name="name">product.template.form.mirepuestos</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_mirepuestos_specs" type="object" class="oe_stat_button" icon="fa-globe">
+                    <field name="mirepuestos_spec_count" widget="statinfo" string="MiRepuestos"/>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='default_code']" position="after">
+                <field name="default_oem_part_number"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_mirepuestos_parts" model="ir.actions.act_window">
+        <field name="name">Catálogo Técnico de Repuestos</field>
+        <field name="res_model">mirepuestos.part.spec</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_part_detail" name="mirepuestos.com — Ficha Técnica GEO">
+        <t t-call="website.layout">
+            <t t-set="additional_title" t-value="mp_meta_title or part.name"/>
+            <div id="wrap" class="py-4" style="background:#f4f6fb; min-height:70vh;">
+                <div class="container">
+                    <nav aria-label="breadcrumb" class="small mb-3">
+                        <ol class="breadcrumb mb-0">
+                            <li class="breadcrumb-item"><a href="/">Inicio</a></li>
+                            <li class="breadcrumb-item"><a href="/repuestos">Repuestos</a></li>
+                            <li t-if="sector_rec" class="breadcrumb-item"><a t-attf-href="/repuestos/sector/#{sector_rec.slug}"><t t-out="sector_rec.name"/></a></li>
+                            <li class="breadcrumb-item active"><t t-out="part.name"/></li>
+                        </ol>
+                    </nav>
+
+                    <!-- Aviso de frescura (to_confirm) -->
+                    <div t-if="part.lifecycle_status == 'to_confirm'" class="alert alert-warning d-flex align-items-center gap-2 mb-3">
+                        <i class="fa fa-clock-o fa-lg"/>
+                        <div>
+                            <strong>Aviso de frescura de precio:</strong> Esta ficha tiene más de 30 días sin confirmación reciente.
+                            Consulta por WhatsApp para validar precio y existencia actual antes de trasladarte.
+                        </div>
+                    </div>
+
+                    <!-- Aviso pausado (noindex) -->
+                    <div t-if="part.lifecycle_status == 'paused_commercial'" class="alert alert-danger mb-3">
+                        <strong>Publicación pausada temporalmente:</strong> Esta referencia se encuentra pausada comercialmente por la tienda.
+                    </div>
+
+                    <div class="bg-white rounded-4 border p-4 shadow-sm">
+                        <div class="row g-4">
+                            <!-- Imagen -->
+                            <div class="col-md-5">
+                                <div class="rounded-3 bg-light border d-flex align-items-center justify-content-center overflow-hidden" style="min-height:320px;">
+                                    <img t-if="part.image_1920" t-attf-src="/web/image/mirepuestos.part.spec/#{part.id}/image_1920" t-att-alt="part.name" class="img-fluid"/>
+                                    <i t-else="" class="fa fa-cogs fa-5x text-muted"/>
+                                </div>
+                            </div>
+
+                            <!-- Datos principales -->
+                            <div class="col-md-7">
+                                <div class="d-flex flex-wrap gap-2 mb-2">
+                                    <span t-if="sector_rec" class="badge bg-primary"><t t-out="sector_rec.name"/></span>
+                                    <span t-if="part.part_brand_id" class="badge bg-dark"><t t-out="part.part_brand_id.name"/></span>
+                                    <span t-if="part.vendor_accepts_cashea" class="mp-badge-cashea">Acepta Cashea</span>
+                                    <span t-if="part.vendor_verification_status == 'premium_verified'" class="mp-badge-premium">✓ Verificada Premium</span>
+                                    <span t-elif="part.vendor_verification_status == 'basic_verified'" class="mp-badge-verified">✓ Empresa Verificada</span>
+                                </div>
+
+                                <h1 class="h2 fw-bold mb-2"><t t-out="part.name"/></h1>
+
+                                <div class="small text-muted mb-3">
+                                    <t t-if="part.oem_part_number">
+                                        <strong>OEM:</strong>
+                                        <a t-attf-href="/repuestos/oem/#{part.part_number_normalized}" class="text-decoration-none">
+                                            <code class="fs-6"><t t-out="part.oem_part_number"/></code>
+                                        </a>
+                                    </t>
+                                    <t t-if="part.engine_or_chassis"> · <strong>Motor/Serie:</strong> <t t-out="part.engine_or_chassis"/></t>
+                                </div>
+
+                                <!-- Bloque de precios -->
+                                <div class="p-3 rounded-3 bg-light border mb-3">
+                                    <div class="d-flex flex-wrap align-items-baseline gap-3">
+                                        <div class="fs-2 fw-bold text-primary" t-if="part.price_usd_ref">
+                                            $<t t-out="'%.2f' % part.price_usd_ref"/> <span class="fs-6">USD</span>
+                                        </div>
+                                        <div class="fs-5 text-secondary" t-if="part.price_ves_ref">
+                                            ≈ Bs. <t t-out="'%.2f' % part.price_ves_ref"/>
+                                        </div>
+                                    </div>
+                                    <div class="small text-muted mt-1">
+                                        Fuente tasa:
+                                        <strong t-out="'Tasa Oficial BCV' if part.rate_source == 'bcv' else 'Tasa Referencial'"/>
+                                        <t t-if="part.bcv_rate_used"> (<t t-out="'%.2f' % part.bcv_rate_used"/> Bs/$)</t>
+                                        · Actualizado:
+                                        <span t-if="part.last_price_update" t-out="part.last_price_update.strftime('%d/%m/%Y')"/>
+                                    </div>
+                                </div>
+
+                                <!-- Botón WhatsApp con tracking -->
+                                <a t-attf-href="/mirepuestos/wa/#{part.id}?q=#{q_param}" class="mp-btn-whatsapp btn-lg w-100 mb-3">
+                                    <i class="fa fa-whatsapp fa-lg"/> Consultar disponibilidad y precio por WhatsApp
+                                </a>
+
+                                <!-- Tarjeta de tienda -->
+                                <div class="p-3 rounded-3 border bg-white d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                    <div>
+                                        <div class="small text-muted text-uppercase fw-bold">Vendido directamente por (sin comisión)</div>
+                                        <a t-attf-href="/tienda/#{part.vendor_id.vendor_slug or part.vendor_id.id}" class="h5 fw-bold text-dark text-decoration-none mb-0">
+                                            <t t-out="part.vendor_id.name"/>
+                                        </a>
+                                        <div class="small text-muted">
+                                            RIF: <strong><t t-out="part.vendor_id.rif or 'Por validar'"/></strong>
+                                            · <t t-out="part.vendor_id.mp_city_id.name or ''"/>, <t t-out="part.vendor_id.mp_state_id.name or 'Venezuela'"/>
+                                        </div>
+                                        <div class="small text-secondary" t-if="part.vendor_id.payment_methods">
+                                            <strong>Pagos:</strong> <t t-out="part.vendor_id.payment_methods"/>
+                                        </div>
+                                    </div>
+                                    <a t-attf-href="/tienda/#{part.vendor_id.vendor_slug or part.vendor_id.id}" class="btn btn-outline-primary btn-sm">
+                                        Ver tienda y fachada →
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BLOQUE GEO FACT-FIRST -->
+                        <div class="mp-geo-box mt-4">
+                            <h2 class="h6 fw-bold text-primary text-uppercase mb-2">
+                                <i class="fa fa-check-square-o me-1"/> Resumen Técnico Verificable
+                            </h2>
+                            <p class="mb-0 small text-dark"><t t-out="part.geo_summary_text"/></p>
+                        </div>
+
+                        <!-- TABLA DE ESPECIFICACIONES Y EQUIVALENCIAS -->
+                        <div class="row g-4 mt-2">
+                            <div class="col-md-7">
+                                <h2 class="h5 fw-bold mb-2">Especificaciones técnicas</h2>
+                                <table class="table table-sm table-bordered">
+                                    <tbody>
+                                        <tr><th class="bg-light w-50">Condición</th><td><t t-out="dict(part._fields['condition'].selection).get(part.condition)"/></td></tr>
+                                        <tr t-if="part.oem_part_number"><th class="bg-light">Número de parte OEM</th><td><code><t t-out="part.oem_part_number"/></code></td></tr>
+                                        <tr t-if="part.part_number_normalized"><th class="bg-light">Código normalizado</th><td><code><t t-out="part.part_number_normalized"/></code></td></tr>
+                                        <tr t-if="part.compatible_makes"><th class="bg-light">Marcas compatibles</th><td><t t-out="part.compatible_makes"/></td></tr>
+                                        <tr t-if="part.compatible_models"><th class="bg-light">Modelos compatibles</th><td><t t-out="part.compatible_models"/></td></tr>
+                                        <tr t-if="part.year_from or part.year_to"><th class="bg-light">Años</th><td><t t-out="part.year_from or ''"/> — <t t-out="part.year_to or 'Actual'"/></td></tr>
+                                        <t t-foreach="typed_specs" t-as="sp">
+                                            <tr><th class="bg-light"><t t-out="sp[0]"/></th><td><t t-out="sp[1]"/></td></tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="col-md-5" t-if="cross_refs">
+                                <h2 class="h5 fw-bold mb-2">Equivalencias y referencias cruzadas</h2>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <t t-foreach="cross_refs" t-as="ref_code">
+                                        <a t-attf-href="/repuestos/oem/#{ref_code}" class="badge bg-light text-dark border fs-6 text-decoration-none">
+                                            <t t-out="ref_code"/>
+                                        </a>
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RELACIONADOS -->
+                    <div class="mt-4" t-if="related_parts">
+                        <h2 class="h5 fw-bold mb-3">Otros repuestos relacionados</h2>
+                        <div class="row g-3">
+                            <t t-foreach="related_parts" t-as="rp">
+                                <div class="col-6 col-lg-3">
+                                    <div class="mp-part-card p-3">
+                                        <a t-attf-href="/repuesto/#{rp.slug or rp.id}" class="fw-bold text-dark text-decoration-none mb-1"><t t-out="rp.name"/></a>
+                                        <div class="small text-muted" t-if="rp.oem_part_number">OEM: <t t-out="rp.oem_part_number"/></div>
+                                        <div class="mp-price-usd mt-auto pt-2" t-if="rp.price_usd_ref">$<t t-out="'%.2f' % rp.price_usd_ref"/></div>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

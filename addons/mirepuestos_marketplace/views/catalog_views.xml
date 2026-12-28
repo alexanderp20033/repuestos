@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Sectores -->
+    <record id="view_mirepuestos_sector_list" model="ir.ui.view">
+        <field name="name">mirepuestos.sector.list</field>
+        <field name="model">mirepuestos.sector</field>
+        <field name="arch" type="xml">
+            <list string="Sectores de Repuestos">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="slug"/>
+                <field name="vendor_count"/>
+                <field name="part_count"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_mirepuestos_sector_form" model="ir.ui.view">
+        <field name="name">mirepuestos.sector.form</field>
+        <field name="model">mirepuestos.sector</field>
+        <field name="arch" type="xml">
+            <form string="Sector">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="slug"/>
+                            <field name="icon_class"/>
+                        </group>
+                        <group>
+                            <field name="sequence"/>
+                            <field name="active"/>
+                            <field name="vendor_count"/>
+                            <field name="part_count"/>
+                        </group>
+                    </group>
+                    <group string="SEO / GEO">
+                        <field name="short_description"/>
+                        <field name="seo_description"/>
+                    </group>
+                    <notebook>
+                        <page string="Preguntas Frecuentes (FAQPage JSON-LD)">
+                            <field name="faq_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="question"/>
+                                    <field name="answer"/>
+                                    <field name="active"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Marcas -->
+    <record id="view_mirepuestos_brand_list" model="ir.ui.view">
+        <field name="name">mirepuestos.part.brand.list</field>
+        <field name="model">mirepuestos.part.brand</field>
+        <field name="arch" type="xml">
+            <list string="Marcas de Repuestos" editable="bottom">
+                <field name="name"/>
+                <field name="slug"/>
+                <field name="country_origin"/>
+                <field name="is_featured"/>
+                <field name="sector_ids" widget="many2many_tags"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Métodos de Pago -->
+    <record id="view_mirepuestos_payment_list" model="ir.ui.view">
+        <field name="name">mirepuestos.payment.method.list</field>
+        <field name="model">mirepuestos.payment.method</field>
+        <field name="arch" type="xml">
+            <list string="Métodos de Pago" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="is_installment"/>
+                <field name="badge_color"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Estados y Ciudades -->
+    <record id="view_mirepuestos_state_list" model="ir.ui.view">
+        <field name="name">mirepuestos.venezuela.state.list</field>
+        <field name="model">mirepuestos.venezuela.state</field>
+        <field name="arch" type="xml">
+            <list string="Estados de Venezuela">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="slug"/>
+                <field name="is_priority"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_mirepuestos_state_form" model="ir.ui.view">
+        <field name="name">mirepuestos.venezuela.state.form</field>
+        <field name="model">mirepuestos.venezuela.state</field>
+        <field name="arch" type="xml">
+            <form string="Estado">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="slug"/>
+                        <field name="is_priority"/>
+                        <field name="sequence"/>
+                    </group>
+                    <field name="city_ids">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="name"/>
+                            <field name="slug"/>
+                            <field name="is_priority"/>
+                            <field name="active"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Acciones -->
+    <record id="action_mirepuestos_sectors" model="ir.actions.act_window">
+        <field name="name">Sectores / Rubros</field>
+        <field name="res_model">mirepuestos.sector</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_mirepuestos_brands" model="ir.actions.act_window">
+        <field name="name">Marcas de Repuestos</field>
+        <field name="res_model">mirepuestos.part.brand</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_mirepuestos_payments" model="ir.actions.act_window">
+        <field name="name">Métodos de Pago</field>
+        <field name="res_model">mirepuestos.payment.method</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_mirepuestos_states" model="ir.actions.act_window">
+        <field name="name">Estados y Ciudades</field>
+        <field name="res_model">mirepuestos.venezuela.state</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

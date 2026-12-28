@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_vendor_register" name="mirepuestos.com — Registro de Tienda">
+        <t t-call="website.layout">
+            <t t-set="additional_title" t-value="mp_meta_title or 'Registrar mi Tienda Gratis — mirepuestos.com'"/>
+            <div id="wrap" class="py-5" style="background:#f4f6fb;">
+                <div class="container" style="max-width:900px;">
+                    <div class="text-center mb-4">
+                        <span class="badge bg-warning text-dark fw-bold mb-2">100% Gratis · Cero Comisiones</span>
+                        <h1 class="h2 fw-bold">Registra y verifica tu empresa en mirepuestos.com</h1>
+                        <p class="text-muted">Completa tus datos reales (RIF, foto de fachada, Cashea y métodos de pago, sectores y marcas) para recibir clientes directo por WhatsApp.</p>
+                    </div>
+
+                    <div t-if="errors" class="alert alert-danger rounded-3">
+                        <h2 class="h6 fw-bold mb-2">Por favor corrige estos puntos antes de enviar:</h2>
+                        <ul class="mb-0 small">
+                            <t t-foreach="errors" t-as="err">
+                                <li><t t-out="err"/></li>
+                            </t>
+                        </ul>
+                    </div>
+
+                    <form action="/registrar-tienda" method="post" enctype="multipart/form-data" class="bg-white rounded-4 border p-4 shadow-sm">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+                        <h2 class="h5 fw-bold text-primary mb-3">1. Datos fiscales y contacto</h2>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small">Nombre comercial o razón social *</label>
+                                <input type="text" name="name" class="form-control" required="required" t-att-value="form_data.get('name', '')" placeholder="Ej: Repuestos Lara Motor C.A."/>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small">RIF venezolano *</label>
+                                <input type="text" name="rif" class="form-control" required="required" t-att-value="form_data.get('rif', '')" placeholder="Ej: J-40856375-4"/>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small">WhatsApp de ventas *</label>
+                                <input type="text" name="whatsapp_number" class="form-control" required="required" t-att-value="form_data.get('whatsapp_number', '')" placeholder="Ej: 04145551234"/>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small">Correo electrónico</label>
+                                <input type="email" name="email" class="form-control" t-att-value="form_data.get('email', '')" placeholder="ventas@tutienda.com"/>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small">Estado *</label>
+                                <select name="mp_state_id" class="form-select" required="required" data-mp-state-select="1" data-mp-city-target="reg_city_select">
+                                    <option value="">Selecciona tu estado...</option>
+                                    <t t-foreach="states" t-as="st">
+                                        <option t-att-value="st.id" t-att-data-state-id="st.id" t-att-selected="str(st.id) == str(form_data.get('mp_state_id', ''))"><t t-out="st.name"/></option>
+                                    </t>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small">Ciudad *</label>
+                                <select id="reg_city_select" name="mp_city_id" class="form-select" required="required">
+                                    <option value="">Selecciona tu ciudad...</option>
+                                    <t t-foreach="cities" t-as="ct">
+                                        <option t-att-value="ct.id" t-att-data-state-id="ct.state_id.id" t-att-selected="str(ct.id) == str(form_data.get('mp_city_id', ''))"><t t-out="ct.name"/></option>
+                                    </t>
+                                </select>
+                            </div>
+                            <div class="col-md-8">
+                                <label class="form-label fw-bold small">Dirección física</label>
+                                <input type="text" name="street" class="form-control" t-att-value="form_data.get('street', '')" placeholder="Av. / Calle / Local / Punto de referencia"/>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold small">Horario</label>
+                                <input type="text" name="business_hours" class="form-control" t-att-value="form_data.get('business_hours', '')" placeholder="Lun-Vie 8am-5pm"/>
+                            </div>
+                        </div>
+
+                        <h2 class="h5 fw-bold text-primary mb-3">2. Confianza visual (fachada y video)</h2>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-7">
+                                <label class="form-label fw-bold small">Fotos reales de la fachada / local (JPG, PNG o WebP, máx 5 MB c/u)</label>
+                                <input type="file" id="mp_facade_photos" name="facade_photos" class="form-control" accept="image/*" multiple="multiple"/>
+                                <div id="mp_facade_preview" class="d-flex flex-wrap gap-2 mt-2"/>
+                            </div>
+                            <div class="col-md-5">
+                                <label class="form-label fw-bold small">Video corto del local (opcional)</label>
+                                <input type="url" name="local_video_url" class="form-control" t-att-value="form_data.get('local_video_url', '')" placeholder="https://instagram.com/reel/..."/>
+                            </div>
+                        </div>
+
+                        <h2 class="h5 fw-bold text-primary mb-3">3. Métodos de pago y financiamiento *</h2>
+                        <div class="row g-2 mb-4">
+                            <div class="col-12 mb-1">
+                                <div class="form-check form-switch">
+                                    <input type="checkbox" class="form-check-input" id="reg_cashea" name="accepts_cashea" value="1" t-att-checked="form_data.get('accepts_cashea')"/>
+                                    <label class="form-check-label fw-bold" for="reg_cashea">
+                                        <span class="mp-badge-cashea me-1">Cashea</span> Sí, aceptamos financiamiento con Cashea
+                                    </label>
+                                </div>
+                            </div>
+                            <t t-foreach="payment_methods" t-as="pm">
+                                <div class="col-6 col-md-4">
+                                    <label class="border rounded p-2 d-flex align-items-center gap-2 w-100 small mb-0">
+                                        <input type="checkbox" name="payment_method_ids" t-att-value="pm.id" class="form-check-input mt-0" t-att-checked="pm.id in selected_payment_ids"/>
+                                        <span><t t-out="pm.name"/></span>
+                                    </label>
+                                </div>
+                            </t>
+                        </div>
+
+                        <h2 class="h5 fw-bold text-primary mb-3">4. Sectores / tipos de repuesto que vendes *</h2>
+                        <div class="row g-2 mb-4">
+                            <t t-foreach="sectors" t-as="sec">
+                                <div class="col-6 col-md-4">
+                                    <label class="border rounded p-2 d-flex align-items-center gap-2 w-100 small mb-0">
+                                        <input type="checkbox" name="sector_ids" t-att-value="sec.id" class="form-check-input mt-0" t-att-checked="sec.id in selected_sector_ids"/>
+                                        <span><i t-attf-class="fa #{sec.icon_class or 'fa-cogs'} text-primary me-1"/><t t-out="sec.name"/></span>
+                                    </label>
+                                </div>
+                            </t>
+                        </div>
+
+                        <h2 class="h5 fw-bold text-primary mb-3">5. Marcas que vendes</h2>
+                        <div class="row g-2 mb-3">
+                            <t t-foreach="brands" t-as="br">
+                                <div class="col-4 col-md-3">
+                                    <label class="border rounded p-2 d-flex align-items-center gap-2 w-100 small mb-0">
+                                        <input type="checkbox" name="brand_ids" t-att-value="br.id" class="form-check-input mt-0" t-att-checked="br.id in selected_brand_ids"/>
+                                        <span><t t-out="br.name"/></span>
+                                    </label>
+                                </div>
+                            </t>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label fw-bold small">Otras marcas (separadas por coma)</label>
+                            <input type="text" name="other_brands_text" class="form-control" t-att-value="form_data.get('other_brands_text', '')" placeholder="Ej: Mahle, Valeo, Gates, Mopar"/>
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small">Redes sociales (un enlace por línea)</label>
+                                <textarea name="social_links" class="form-control" rows="2" placeholder="https://instagram.com/tutienda"><t t-out="form_data.get('social_links', '')"/></textarea>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small">Descripción breve de tu tienda</label>
+                                <textarea name="vendor_description" class="form-control" rows="2" placeholder="Especialistas en frenos, tren delantero y repuestos originales..."><t t-out="form_data.get('vendor_description', '')"/></textarea>
+                            </div>
+                        </div>
+
+                        <div class="p-3 rounded-3 bg-light border mb-4">
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input" id="reg_odoo" name="wants_odoo_digitalca" value="1" t-att-checked="form_data.get('wants_odoo_digitalca')"/>
+                                <label class="form-check-label small" for="reg_odoo">
+                                    <strong>Quiero información sobre Odoo by Digitalca</strong> (inventario único, facturación fiscal SENIAT, tickets de taller y publicación automática en mirepuestos.com).
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold">
+                            <i class="fa fa-check-circle me-1"/> Enviar Registro para Verificación Gratuita
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_vendor_register_success" name="mirepuestos.com — Registro Recibido">
+        <t t-call="website.layout">
+            <t t-set="additional_title" t-value="'Registro Recibido — mirepuestos.com'"/>
+            <div id="wrap" class="py-5" style="background:#f4f6fb; min-height:70vh;">
+                <div class="container" style="max-width:680px;">
+                    <div class="bg-white rounded-4 border p-5 text-center shadow-sm">
+                        <i class="fa fa-check-circle fa-4x text-success mb-3"/>
+                        <h1 class="h3 fw-bold mb-2">¡Registro recibido para <t t-out="vendor.name"/>!</h1>
+                        <p class="text-muted mb-3">
+                            Tu empresa con RIF <strong><t t-out="vendor.rif"/></strong> quedó registrada en revisión gratuita
+                            (<t t-out="uploaded_count"/> foto(s) de fachada recibidas).
+                        </p>
+                        <div class="d-flex flex-wrap justify-content-center gap-2">
+                            <a t-attf-href="/tienda/#{vendor.vendor_slug or vendor.id}" class="btn btn-outline-primary">Ver ficha de mi tienda</a>
+                            <a t-att-href="digitalca_wa_url" target="_blank" class="mp-btn-whatsapp">
+                                <i class="fa fa-whatsapp fa-lg"/> Acelerar verificación por WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

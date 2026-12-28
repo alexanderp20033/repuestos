@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Parámetros configurables sin hardcoding -->
+        <record id="param_bcv_rate_ves" model="ir.config_parameter">
+            <field name="key">mirepuestos.bcv_rate_ves</field>
+            <field name="value">65.00</field>
+        </record>
+        <record id="param_freshness_days" model="ir.config_parameter">
+            <field name="key">mirepuestos.freshness_days_to_confirm</field>
+            <field name="value">30</field>
+        </record>
+        <record id="param_digitalca_whatsapp" model="ir.config_parameter">
+            <field name="key">mirepuestos.digitalca_whatsapp</field>
+            <field name="value">+584245675587</field>
+        </record>
+
+        <!-- Cron diario de frescura: marca active -> to_confirm tras 30-45 días sin actualización -->
+        <record id="ir_cron_mirepuestos_freshness" model="ir.cron">
+            <field name="name">MiRepuestos: Actualizar Frescura de Precios (30-45 días)</field>
+            <field name="model_id" ref="model_mirepuestos_part_spec"/>
+            <field name="state">code</field>
+            <field name="code">model.cron_check_part_freshness()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="active" eval="True"/>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_vendors_directory" name="mirepuestos.com — Directorio de Tiendas">
+        <t t-call="website.layout">
+            <t t-set="additional_title" t-value="mp_meta_title or 'Tiendas Verificadas — mirepuestos.com'"/>
+            <div id="wrap" class="py-4" style="background:#f4f6fb; min-height:70vh;">
+                <div class="container">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+                        <div>
+                            <h1 class="h2 fw-bold mb-1">Tiendas y talleres verificados</h1>
+                            <p class="text-muted small mb-0">Empresas reales con RIF validado, foto de fachada, métodos de pago claros y WhatsApp directo.</p>
+                        </div>
+                        <a href="/registrar-tienda" class="btn btn-warning fw-bold text-dark">
+                            <i class="fa fa-plus-circle me-1"/> Registrar mi Empresa Gratis
+                        </a>
+                    </div>
+
+                    <form action="/tiendas" method="get" class="bg-white border rounded-3 p-3 mb-4">
+                        <div class="row g-2 align-items-center">
+                            <div class="col-md-3">
+                                <input type="text" name="q" class="form-control form-control-sm" t-att-value="q" placeholder="Nombre, RIF o marca..."/>
+                            </div>
+                            <div class="col-md-2">
+                                <select name="sector" class="form-select form-select-sm">
+                                    <option value="">Todos los sectores</option>
+                                    <t t-foreach="sectors" t-as="s">
+                                        <option t-att-value="s.slug" t-att-selected="s.slug == active_sector"><t t-out="s.name"/></option>
+                                    </t>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <select name="state" class="form-select form-select-sm" data-mp-state-select="1" data-mp-city-target="vnd_city_select">
+                                    <option value="">Todo el país</option>
+                                    <t t-foreach="states" t-as="st">
+                                        <option t-att-value="st.slug" t-att-data-state-slug="st.slug" t-att-selected="st.slug == active_state"><t t-out="st.name"/></option>
+                                    </t>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <select id="vnd_city_select" name="city" class="form-select form-select-sm">
+                                    <option value="">Todas las ciudades</option>
+                                    <t t-foreach="cities" t-as="ct">
+                                        <option t-att-value="ct.slug" t-att-data-state-slug="ct.state_id.slug" t-att-selected="ct.slug == active_city"><t t-out="ct.name"/></option>
+                                    </t>
+                                </select>
+                            </div>
+                            <div class="col-md-2 d-flex gap-2 small">
+                                <label class="mb-0"><input type="checkbox" name="cashea" value="1" t-att-checked="cashea"/> Cashea</label>
+                                <label class="mb-0"><input type="checkbox" name="verified" value="1" t-att-checked="verified"/> Verif.</label>
+                            </div>
+                            <div class="col-md-1">
+                                <button type="submit" class="btn btn-primary btn-sm w-100">Filtrar</button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <div t-if="not vendor_list" class="bg-white rounded-4 border p-5 text-center">
+                        <p class="text-muted mb-3">Aún no hay tiendas registradas con esos filtros.</p>
+                        <a href="/registrar-tienda" class="btn btn-warning fw-bold text-dark">Sé la primera en tu ciudad</a>
+                    </div>
+
+                    <div class="row g-3">
+                        <t t-foreach="vendor_list" t-as="v">
+                            <div class="col-12 col-md-6 col-lg-4">
+                                <div class="mp-vendor-card">
+                                    <div class="mp-part-img" style="height:165px;">
+                                        <t t-set="furls" t-value="v.get_facade_image_urls()"/>
+                                        <img t-if="furls" t-att-src="furls[0]" t-att-alt="v.name" loading="lazy"/>
+                                        <i t-else="" class="fa fa-building fa-3x text-muted"/>
+                                    </div>
+                                    <div class="p-3 d-flex flex-column flex-grow-1">
+                                        <div class="d-flex flex-wrap gap-1 mb-2">
+                                            <span t-if="v.verification_status == 'premium_verified'" class="mp-badge-premium">✓ Verificada Premium</span>
+                                            <span t-elif="v.verification_status == 'basic_verified'" class="mp-badge-verified">✓ RIF Verificado</span>
+                                            <span t-else="" class="badge bg-secondary">En verificación</span>
+                                            <span t-if="v.accepts_cashea" class="mp-badge-cashea">Cashea</span>
+                                        </div>
+                                        <a t-attf-href="/tienda/#{v.vendor_slug or v.id}" class="h5 fw-bold text-dark text-decoration-none mb-1"><t t-out="v.name"/></a>
+                                        <div class="small text-muted mb-2">
+                                            <strong>RIF:</strong> <t t-out="v.rif or 'Por validar'"/> ·
+                                            <t t-out="v.mp_city_id.name or ''"/>, <t t-out="v.mp_state_id.name or 'Venezuela'"/>
+                                        </div>
+                                        <div class="small mb-2" t-if="v.sector_ids">
+                                            <t t-foreach="v.sector_ids" t-as="sec">
+                                                <span class="badge bg-light text-dark border me-1"><t t-out="sec.name"/></span>
+                                            </t>
+                                        </div>
+                                        <div class="small text-secondary mb-3 flex-grow-1" t-if="v.payment_methods">
+                                            <strong>Pagos:</strong> <t t-out="v.payment_methods"/>
+                                        </div>
+                                        <div class="d-flex gap-2 mt-auto">
+                                            <a t-attf-href="/tienda/#{v.vendor_slug or v.id}" class="btn btn-outline-primary btn-sm flex-grow-1">Ver perfil</a>
+                                            <a t-attf-href="/mirepuestos/wa/vendor/#{v.id}" class="mp-btn-whatsapp btn-sm">
+                                                <i class="fa fa-whatsapp"/>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_vendor_profile" name="mirepuestos.com — Perfil de Tienda">
+        <t t-call="website.layout">
+            <t t-set="additional_title" t-value="mp_meta_title or vendor.name"/>
+            <div id="wrap" class="py-4" style="background:#f4f6fb; min-height:70vh;">
+                <div class="container">
+                    <div class="bg-white rounded-4 border p-4 shadow-sm mb-4">
+                        <div class="row g-4">
+                            <div class="col-md-5">
+                                <t t-if="facade_urls">
+                                    <img t-att-src="facade_urls[0]" t-att-alt="vendor.name" class="img-fluid rounded-3 border w-100" style="max-height:280px; object-fit:cover;"/>
+                                    <div class="d-flex flex-wrap gap-2 mt-2" t-if="len(facade_urls) &gt; 1">
+                                        <t t-foreach="facade_urls[1:]" t-as="extra_url">
+                                            <img t-att-src="extra_url" t-att-alt="vendor.name" class="rounded border" style="width:76px;height:58px;object-fit:cover;"/>
+                                        </t>
+                                    </div>
+                                </t>
+                                <div t-else="" class="bg-light rounded-3 border d-flex align-items-center justify-content-center" style="height:240px;">
+                                    <i class="fa fa-building fa-4x text-muted"/>
+                                </div>
+                                <a t-if="vendor.local_video_url" t-att-href="vendor.local_video_url" target="_blank" class="btn btn-outline-danger btn-sm w-100 mt-2">
+                                    <i class="fa fa-play-circle me-1"/> Ver video corto del local
+                                </a>
+                            </div>
+                            <div class="col-md-7">
+                                <div class="d-flex flex-wrap gap-2 mb-2">
+                                    <span t-if="vendor.verification_status == 'premium_verified'" class="mp-badge-premium">✓ Verificada Premium</span>
+                                    <span t-elif="vendor.verification_status == 'basic_verified'" class="mp-badge-verified">✓ Empresa Verificada por RIF</span>
+                                    <span t-else="" class="badge bg-secondary">En proceso de verificación</span>
+                                    <span t-if="vendor.accepts_cashea" class="mp-badge-cashea">Acepta Cashea</span>
+                                    <span t-if="vendor.odoo_synced" class="badge bg-info text-dark">Inventario sincronizado Odoo</span>
+                                </div>
+                                <h1 class="h2 fw-bold mb-1"><t t-out="vendor.name"/></h1>
+                                <div class="small text-muted mb-3">
+                                    <strong>RIF:</strong> <t t-out="vendor.rif or 'Por validar'"/> ·
+                                    <i class="fa fa-map-marker me-1"/><t t-out="vendor.mp_city_id.name or ''"/>, <t t-out="vendor.mp_state_id.name or 'Venezuela'"/>
+                                </div>
+                                <p t-if="vendor.vendor_description" class="text-secondary mb-3"><t t-out="vendor.vendor_description"/></p>
+                                <div class="row g-2 small mb-3">
+                                    <div class="col-sm-6" t-if="vendor.street">
+                                        <div class="p-2 bg-light rounded border"><strong>Dirección:</strong> <t t-out="vendor.street"/></div>
+                                    </div>
+                                    <div class="col-sm-6" t-if="vendor.business_hours">
+                                        <div class="p-2 bg-light rounded border"><strong>Horario:</strong> <t t-out="vendor.business_hours"/></div>
+                                    </div>
+                                    <div class="col-12" t-if="vendor.payment_methods">
+                                        <div class="p-2 bg-light rounded border"><strong>Métodos de pago:</strong> <t t-out="vendor.payment_methods"/></div>
+                                    </div>
+                                    <div class="col-12" t-if="vendor.sector_ids">
+                                        <div class="p-2 bg-light rounded border">
+                                            <strong>Rubros:</strong>
+                                            <t t-foreach="vendor.sector_ids" t-as="sec">
+                                                <a t-attf-href="/repuestos/sector/#{sec.slug}" class="badge bg-primary text-decoration-none me-1"><t t-out="sec.name"/></a>
+                                            </t>
+                                        </div>
+                                    </div>
+                                    <div class="col-12" t-if="brands_list">
+                                        <div class="p-2 bg-light rounded border">
+                                            <strong>Marcas que vende:</strong> <t t-out="', '.join(brands_list)"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a t-attf-href="/mirepuestos/wa/vendor/#{vendor.id}" class="mp-btn-whatsapp btn-lg w-100">
+                                    <i class="fa fa-whatsapp fa-lg"/> Escribir por WhatsApp a <t t-out="vendor.name"/>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h2 class="h4 fw-bold mb-3">Catálogo publicado por <t t-out="vendor.name"/> (<t t-out="len(parts)"/>)</h2>
+                    <div class="row g-3" t-if="parts">
+                        <t t-foreach="parts" t-as="part">
+                            <div class="col-12 col-sm-6 col-lg-3">
+                                <div class="mp-part-card">
+                                    <a t-attf-href="/repuesto/#{part.slug or part.id}" class="mp-part-img text-decoration-none">
+                                        <img t-if="part.image_1920" t-attf-src="/web/image/mirepuestos.part.spec/#{part.id}/image_1920" t-att-alt="part.name" loading="lazy"/>
+                                        <i t-else="" class="fa fa-cogs fa-3x text-muted"/>
+                                    </a>
+                                    <div class="p-3 d-flex flex-column flex-grow-1">
+                                        <a t-attf-href="/repuesto/#{part.slug or part.id}" class="fw-bold text-dark text-decoration-none mb-1"><t t-out="part.name"/></a>
+                                        <div class="small text-muted mb-2" t-if="part.oem_part_number">OEM: <t t-out="part.oem_part_number"/></div>
+                                        <div class="mp-price-usd mt-auto" t-if="part.price_usd_ref">$<t t-out="'%.2f' % part.price_usd_ref"/></div>
+                                        <a t-attf-href="/mirepuestos/wa/#{part.id}" class="mp-btn-whatsapp btn-sm w-100 mt-2">
+                                            <i class="fa fa-whatsapp"/> Consultar
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

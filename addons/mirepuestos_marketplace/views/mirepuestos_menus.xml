@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_mirepuestos_root"
+              name="MiRepuestos"
+              web_icon="mirepuestos_marketplace,static/description/icon.png"
+              groups="mirepuestos_marketplace.group_mirepuestos_user"
+              sequence="15"/>
+
+    <menuitem id="menu_mirepuestos_parts"
+              name="Catálogo Técnico"
+              parent="menu_mirepuestos_root"
+              action="action_mirepuestos_parts"
+              sequence="10"/>
+
+    <menuitem id="menu_mirepuestos_vendors"
+              name="Tiendas Verificadas"
+              parent="menu_mirepuestos_root"
+              action="action_mirepuestos_vendors"
+              sequence="20"/>
+
+    <menuitem id="menu_mirepuestos_leads"
+              name="Leads WhatsApp"
+              parent="menu_mirepuestos_root"
+              action="action_mirepuestos_leads"
+              sequence="30"/>
+
+    <menuitem id="menu_mirepuestos_config"
+              name="Configuración"
+              parent="menu_mirepuestos_root"
+              groups="mirepuestos_marketplace.group_mirepuestos_manager"
+              sequence="90"/>
+
+    <menuitem id="menu_mirepuestos_sectors"
+              name="Sectores y FAQs"
+              parent="menu_mirepuestos_config"
+              action="action_mirepuestos_sectors"
+              sequence="10"/>
+
+    <menuitem id="menu_mirepuestos_brands"
+              name="Marcas"
+              parent="menu_mirepuestos_config"
+              action="action_mirepuestos_brands"
+              sequence="20"/>
+
+    <menuitem id="menu_mirepuestos_payments"
+              name="Métodos de Pago"
+              parent="menu_mirepuestos_config"
+              action="action_mirepuestos_payments"
+              sequence="30"/>
+
+    <menuitem id="menu_mirepuestos_states"
+              name="Estados y Ciudades"
+              parent="menu_mirepuestos_config"
+              action="action_mirepuestos_states"
+              sequence="40"/>
+</odoo>

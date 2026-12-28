@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="mirepuestos_layout_seo" inherit_id="website.layout" name="MiRepuestos SEO / GEO / PWA Head">
+        <xpath expr="//head" position="inside">
+            <meta name="theme-color" content="#0b3d91"/>
+            <link rel="manifest" href="/manifest.webmanifest"/>
+            <link rel="icon" type="image/png" href="/mirepuestos_marketplace/static/description/icon.png"/>
+            <meta t-if="no_index" name="robots" content="noindex, follow"/>
+            <meta t-if="mp_meta_description" name="description" t-att-content="mp_meta_description"/>
+            <link t-if="canonical_url" rel="canonical" t-att-href="canonical_url"/>
+            <meta t-if="mp_meta_title" property="og:title" t-att-content="mp_meta_title"/>
+            <meta t-if="mp_meta_description" property="og:description" t-att-content="mp_meta_description"/>
+            <meta t-if="canonical_url" property="og:url" t-att-content="canonical_url"/>
+            <script t-if="mp_json_ld" type="application/ld+json"><t t-out="mp_json_ld"/></script>
+        </xpath>
+    </template>
+
+    <template id="mirepuestos_robots_sitemaps" inherit_id="website.robots" name="MiRepuestos Sitemaps in robots.txt">
+        <xpath expr="//t[@id='robots_module_rules']" position="inside">
+Sitemap: <t t-out="url_root.rstrip('/')"/>/mirepuestos-sitemap.xml
+Sitemap: <t t-out="url_root.rstrip('/')"/>/sitemap-categorias.xml
+Sitemap: <t t-out="url_root.rstrip('/')"/>/sitemap-tiendas.xml
+Sitemap: <t t-out="url_root.rstrip('/')"/>/sitemap-repuestos.xml
+Disallow: /mirepuestos/wa/
+        </xpath>
+    </template>
+</odoo>

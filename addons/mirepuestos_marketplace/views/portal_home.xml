@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_home" name="mirepuestos.com — Home">
+        <t t-call="website.layout">
+            <t t-set="additional_title" t-value="mp_meta_title or 'mirepuestos.com — Repuestos Verificados en Venezuela'"/>
+            <div id="wrap" class="oe_structure">
+                <!-- HERO -->
+                <section class="mp-hero">
+                    <div class="container">
+                        <div class="row align-items-center g-4">
+                            <div class="col-lg-9">
+                                <span class="mp-hero-pitch mb-3">
+                                    <i class="fa fa-check-circle text-warning me-1"/>
+                                    Como Mercado Libre, pero sin cobrar comisión; como Facebook Marketplace, pero solo de empresas verificadas.
+                                </span>
+                                <h1 class="display-5 fw-bold mt-2 mb-3 text-white">
+                                    Encuentra repuestos verificados por <span style="color:#facc15;">OEM, ciudad y Cashea</span> en Venezuela
+                                </h1>
+                                <p class="lead mb-4 text-white" style="opacity:0.92;">
+                                    Arrancamos fuerte en <strong>Lara (Barquisimeto / Cabudare)</strong> y el eje centro-occidental.
+                                    Automotriz, motos, refrigeración, línea blanca, agrícola y rodamientos con contacto directo por WhatsApp.
+                                </p>
+                            </div>
+                            <div class="col-lg-3 d-none d-lg-block text-end">
+                                <div class="bg-white bg-opacity-10 rounded-4 p-3 border border-white border-opacity-25 text-start">
+                                    <div class="small text-white-50 text-uppercase fw-bold">Tasa BCV Referencia</div>
+                                    <div class="fs-3 fw-bold text-warning"><t t-out="'%.2f' % bcv_rate"/> Bs/$</div>
+                                    <hr class="border-white border-opacity-25 my-2"/>
+                                    <div class="small"><strong t-out="total_vendors"/> tiendas · <strong t-out="total_parts"/> repuestos</div>
+                                    <a href="/registrar-tienda" class="btn btn-warning btn-sm fw-bold w-100 mt-3 text-dark">
+                                        <i class="fa fa-store me-1"/> Registrar mi Tienda Gratis
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BUSCADOR FACETADO PRINCIPAL -->
+                        <form action="/repuestos" method="get" class="mp-search-box mt-2">
+                            <div class="row g-2 align-items-center">
+                                <div class="col-lg-4 col-md-6">
+                                    <input type="text" name="q" class="form-control form-control-lg border-0 bg-light"
+                                           placeholder="Pieza, OEM (ej. 90915YZZD3), modelo o marca..."/>
+                                </div>
+                                <div class="col-lg-2 col-md-3 col-6">
+                                    <select name="sector" class="form-select form-select-lg border-0 bg-light">
+                                        <option value="">Todos los sectores</option>
+                                        <t t-foreach="sectors" t-as="s">
+                                            <option t-att-value="s.slug"><t t-out="s.name"/></option>
+                                        </t>
+                                    </select>
+                                </div>
+                                <div class="col-lg-2 col-md-3 col-6">
+                                    <select name="state" class="form-select form-select-lg border-0 bg-light"
+                                            data-mp-state-select="1" data-mp-city-target="home_city_select">
+                                        <option value="">Toda Venezuela</option>
+                                        <t t-foreach="states" t-as="st">
+                                            <option t-att-value="st.slug" t-att-data-state-slug="st.slug">
+                                                <t t-out="st.name"/>
+                                            </option>
+                                        </t>
+                                    </select>
+                                </div>
+                                <div class="col-lg-2 col-md-4 col-6">
+                                    <select id="home_city_select" name="city" class="form-select form-select-lg border-0 bg-light">
+                                        <option value="">Todas las ciudades</option>
+                                        <t t-foreach="cities" t-as="ct">
+                                            <option t-att-value="ct.slug" t-att-data-state-slug="ct.state_id.slug">
+                                                <t t-out="ct.name"/>
+                                            </option>
+                                        </t>
+                                    </select>
+                                </div>
+                                <div class="col-lg-2 col-md-8 col-6">
+                                    <button type="submit" class="btn btn-lg w-100 fw-bold text-white" style="background:#ff7a00;">
+                                        <i class="fa fa-search me-1"/> Buscar
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="d-flex flex-wrap gap-3 mt-2 px-2 small text-dark align-items-center">
+                                <label class="form-check-label d-inline-flex align-items-center gap-1 mb-0">
+                                    <input type="checkbox" name="cashea" value="1" class="form-check-input mt-0"/>
+                                    <span class="mp-badge-cashea">Acepta Cashea</span>
+                                </label>
+                                <label class="form-check-label d-inline-flex align-items-center gap-1 mb-0">
+                                    <input type="checkbox" name="verified" value="1" class="form-check-input mt-0"/>
+                                    <span class="mp-badge-verified">Solo Verificadas</span>
+                                </label>
+                                <span class="text-muted ms-auto d-none d-md-inline">
+                                    Foco inicial:
+                                    <t t-foreach="lara_cities[:3]" t-as="lc">
+                                        <a t-attf-href="/repuestos/estado/lara/#{lc.slug}" class="text-decoration-none fw-bold me-2">
+                                            <t t-out="lc.name"/>
+                                        </a>
+                                    </t>
+                                </span>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- 8 SECTORES -->
+                <section class="py-5" style="background:#f4f6fb;">
+                    <div class="container">
+                        <div class="d-flex flex-wrap justify-content-between align-items-end mb-4">
+                            <div>
+                                <span class="text-primary fw-bold small text-uppercase">Catálogo Multi-Rubro</span>
+                                <h2 class="fw-bold mb-0">Explora por sector técnico</h2>
+                            </div>
+                            <a href="/repuestos" class="btn btn-outline-primary btn-sm">Ver todo el catálogo →</a>
+                        </div>
+                        <div class="row g-3">
+                            <t t-foreach="sectors" t-as="sec">
+                                <div class="col-6 col-md-4 col-lg-3">
+                                    <a t-attf-href="/repuestos/sector/#{sec.slug}" class="mp-sector-card">
+                                        <span class="mp-sector-icon">
+                                            <i t-attf-class="fa #{sec.icon_class or 'fa-cogs'}"/>
+                                        </span>
+                                        <h3 class="h6 fw-bold mb-1"><t t-out="sec.name"/></h3>
+                                        <p class="small text-muted mb-2 flex-grow-1"><t t-out="sec.short_description"/></p>
+                                        <span class="small fw-semibold text-primary">
+                                            <t t-out="sec.vendor_count"/> tiendas · <t t-out="sec.part_count"/> piezas
+                                        </span>
+                                    </a>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- REPUESTOS RECIENTES -->
+                <section class="py-5 bg-white" t-if="featured_parts">
+                    <div class="container">
+                        <div class="d-flex flex-wrap justify-content-between align-items-end mb-4">
+                            <div>
+                                <span class="text-primary fw-bold small text-uppercase">Precios Actualizados</span>
+                                <h2 class="fw-bold mb-0">Repuestos destacados con disponibilidad real</h2>
+                            </div>
+                            <a href="/repuestos" class="btn btn-outline-primary btn-sm">Explorar filtros OEM →</a>
+                        </div>
+                        <div class="row g-3">
+                            <t t-foreach="featured_parts" t-as="part">
+                                <div class="col-12 col-sm-6 col-lg-3">
+                                    <div class="mp-part-card">
+                                        <a t-attf-href="/repuesto/#{part.slug or part.id}" class="mp-part-img text-decoration-none">
+                                            <img t-if="part.image_1920" t-attf-src="/web/image/mirepuestos.part.spec/#{part.id}/image_1920" t-att-alt="part.name" loading="lazy"/>
+                                            <i t-else="" class="fa fa-cogs fa-3x text-muted"/>
+                                        </a>
+                                        <div class="p-3 d-flex flex-column flex-grow-1">
+                                            <div class="d-flex flex-wrap gap-1 mb-2">
+                                                <span t-if="part.vendor_accepts_cashea" class="mp-badge-cashea">Cashea</span>
+                                                <span t-if="part.vendor_verification_status == 'premium_verified'" class="mp-badge-premium">Premium</span>
+                                                <span t-elif="part.vendor_verification_status == 'basic_verified'" class="mp-badge-verified">Verificada</span>
+                                                <span t-if="part.lifecycle_status == 'to_confirm'" class="badge bg-warning text-dark">Confirmar</span>
+                                            </div>
+                                            <a t-attf-href="/repuesto/#{part.slug or part.id}" class="fw-bold text-dark text-decoration-none mb-1">
+                                                <t t-out="part.name"/>
+                                            </a>
+                                            <div class="small text-muted mb-2">
+                                                <t t-if="part.oem_part_number">OEM: <code class="text-dark"><t t-out="part.oem_part_number"/></code></t>
+                                                <t t-if="part.part_brand_id"> · <t t-out="part.part_brand_id.name"/></t>
+                                            </div>
+                                            <div class="mt-auto">
+                                                <div class="mp-price-usd" t-if="part.price_usd_ref">$<t t-out="'%.2f' % part.price_usd_ref"/> USD</div>
+                                                <div class="mp-price-ves" t-if="part.price_ves_ref">≈ Bs. <t t-out="'%.2f' % part.price_ves_ref"/></div>
+                                                <div class="small text-muted mt-1 mb-2">
+                                                    <i class="fa fa-map-marker me-1"/>
+                                                    <t t-out="part.vendor_city_id.name or part.vendor_state_id.name or 'Venezuela'"/>
+                                                </div>
+                                                <a t-attf-href="/mirepuestos/wa/#{part.id}" class="mp-btn-whatsapp w-100 btn-sm">
+                                                    <i class="fa fa-whatsapp fa-lg"/> Consultar
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TIENDAS VERIFICADAS -->
+                <section class="py-5" style="background:#f4f6fb;" t-if="featured_vendors">
+                    <div class="container">
+                        <div class="d-flex flex-wrap justify-content-between align-items-end mb-4">
+                            <div>
+                                <span class="text-primary fw-bold small text-uppercase">Confianza Visual Verificada</span>
+                                <h2 class="fw-bold mb-0">Tiendas verificadas en Lara y Venezuela</h2>
+                            </div>
+                            <a href="/tiendas" class="btn btn-outline-primary btn-sm">Ver todas las tiendas →</a>
+                        </div>
+                        <div class="row g-3">
+                            <t t-foreach="featured_vendors" t-as="v">
+                                <div class="col-12 col-md-6 col-lg-4">
+                                    <div class="mp-vendor-card">
+                                        <div class="mp-part-img" style="height:150px;">
+                                            <t t-set="furls" t-value="v.get_facade_image_urls()"/>
+                                            <img t-if="furls" t-att-src="furls[0]" t-att-alt="v.name" loading="lazy"/>
+                                            <i t-else="" class="fa fa-building fa-3x text-muted"/>
+                                        </div>
+                                        <div class="p-3 d-flex flex-column flex-grow-1">
+                                            <div class="d-flex flex-wrap gap-1 mb-2">
+                                                <span t-if="v.verification_status == 'premium_verified'" class="mp-badge-premium">✓ Verificada Premium</span>
+                                                <span t-elif="v.verification_status == 'basic_verified'" class="mp-badge-verified">✓ RIF Verificado</span>
+                                                <span t-if="v.accepts_cashea" class="mp-badge-cashea">Cashea</span>
+                                            </div>
+                                            <a t-attf-href="/tienda/#{v.vendor_slug or v.id}" class="h5 fw-bold text-dark text-decoration-none mb-1">
+                                                <t t-out="v.name"/>
+                                            </a>
+                                            <div class="small text-muted mb-2">
+                                                <strong>RIF:</strong> <t t-out="v.rif or 'Por validar'"/> ·
+                                                <i class="fa fa-map-marker me-1"/><t t-out="v.mp_city_id.name or ''"/>, <t t-out="v.mp_state_id.name or 'Venezuela'"/>
+                                            </div>
+                                            <div class="small text-secondary mb-3 flex-grow-1" t-if="v.payment_methods">
+                                                <strong>Pagos:</strong> <t t-out="v.payment_methods"/>
+                                            </div>
+                                            <a t-attf-href="/tienda/#{v.vendor_slug or v.id}" class="btn btn-outline-primary btn-sm w-100 mt-auto">
+                                                Ver Fachada y Catálogo →
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- EMBUDO B2B: VERIFICACIÓN GRATUITA -> ODOO BY DIGITALCA -->
+                <section class="py-5 bg-white">
+                    <div class="container">
+                        <div class="mp-b2b-banner">
+                            <div class="row align-items-center g-4">
+                                <div class="col-lg-8">
+                                    <span class="badge bg-warning text-dark fw-bold mb-2">Para Tiendas de Repuestos y Talleres</span>
+                                    <h2 class="fw-bold text-white mb-2">Verificación gratuita. Cero comisiones. Más clientes por WhatsApp.</h2>
+                                    <p class="mb-0 text-white" style="opacity:0.9;">
+                                        Publica tu empresa en <strong>mirepuestos.com</strong> (operado por <strong>Comercializadora Digital 2018, C.A. — Digitalca</strong>)
+                                        mostrando tu RIF, foto de fachada, Cashea y marcas. Cuando necesites unificar inventario, ventas, tickets de taller y
+                                        localización fiscal venezolana, escala sin retrabajo a <strong>Odoo by Digitalca</strong>.
+                                    </p>
+                                </div>
+                                <div class="col-lg-4 text-lg-end">
+                                    <a href="/registrar-tienda" class="btn btn-warning btn-lg fw-bold text-dark me-2 mb-2">
+                                        Registrar mi Tienda
+                                    </a>
+                                    <a t-att-href="digitalca_wa_url" target="_blank" class="btn btn-outline-light btn-lg mb-2">
+                                        <i class="fa fa-whatsapp me-1"/> Odoo by Digitalca
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FAQs (SEO / GEO) -->
+                <section class="py-5" style="background:#f4f6fb;" t-if="home_faqs">
+                    <div class="container">
+                        <h2 class="fw-bold mb-4">Preguntas frecuentes</h2>
+                        <div class="row g-3">
+                            <t t-foreach="home_faqs" t-as="faq">
+                                <div class="col-md-6">
+                                    <div class="bg-white rounded-3 border p-3 h-100">
+                                        <h3 class="h6 fw-bold text-primary mb-2"><t t-out="faq.question"/></h3>
+                                        <p class="small text-secondary mb-0"><t t-out="faq.answer"/></p>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+</odoo>
