@@ -1,0 +1,51 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: db-repuestos
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: 'Digitalca2026*'
+    volumes:
+      - repuestos_db_data:/var/lib/postgresql/data
+    networks:
+      - repuestos_net
+  odoo:
+    build: .
+    image: repuestos-odoo:20.0
+    container_name: odoo-repuestos
+    restart: unless-stopped
+    depends_on:
+      - db
+    ports:
+      - '8099:8069'
+    command:
+      - odoo
+      - '--http-interface=0.0.0.0'
+      - '--db-filter=^repuestos$'
+      - '--no-database-list'
+    environment:
+      HOST: db
+      PORT: '5432'
+      USER: odoo
+      PASSWORD: 'Digitalca2026*'
+    volumes:
+      - repuestos_odoo_data:/var/lib/odoo
+    networks:
+      - repuestos_net
+      - coolify
+volumes:
+  repuestos_db_data:
+    name: repuestos_db_data
+    external: true
+  repuestos_odoo_data:
+    name: repuestos_odoo_data
+    external: true
+networks:
+  repuestos_net:
+    name: repuestos_net
+    driver: bridge
+  coolify:
+    name: coolify
+    external: true
