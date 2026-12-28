@@ -78,7 +78,7 @@ class TestMirepuestosWebSeo(HttpCase):
         # Faceta vacía -> noindex
         re_empty = self.url_open('/repuestos?q=ZZZNOEXISTE999888')
         self.assertEqual(re_empty.status_code, 200)
-        self.assertIn('noindex', re_empty.text)
+        self.assertIn('<meta name="robots" content="noindex, follow"/>', re_empty.text)
 
     def test_03_part_detail_geo_jsonld_and_paused_noindex(self):
         r = self.url_open(f'/repuesto/{self.part.slug}')
@@ -89,7 +89,7 @@ class TestMirepuestosWebSeo(HttpCase):
 
         rp = self.url_open(f'/repuesto/{self.paused_part.slug}')
         self.assertEqual(rp.status_code, 200)
-        self.assertIn('noindex', rp.text)
+        self.assertIn('<meta name="robots" content="noindex, follow"/>', rp.text)
 
     def test_04_vendor_profile_and_whatsapp_tracking(self):
         r = self.url_open(f'/tienda/{self.vendor.vendor_slug}')
@@ -133,3 +133,50 @@ class TestMirepuestosWebSeo(HttpCase):
         pdata = json.loads(rp.text)
         self.assertTrue(pdata.get('ok'))
         self.assertIn('wa.me', pdata.get('whatsapp_url', ''))
+
+    def test_07_vendor_registration_get_and_post(self):
+        import base64
+        import re
+
+        r_get = self.url_open('/registrar-tienda')
+        self.assertEqual(r_get.status_code, 200)
+        for token_word in ('name="rif"', 'name="facade_photos"', 'name="accepts_cashea"', 'name="sector_ids"', 'name="brand_ids"'):
+            self.assertIn(token_word, r_get.text)
+
+        m = re.search(r'name="csrf_token"[^>]*value="([^"]+)"', r_get.text)
+        self.assertTrue(m, "No se encontró csrf_token en /registrar-tienda")
+        csrf_token = m.group(1)
+
+        tiny_png = base64.b64decode(
+            'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=='
+        )
+        pay_pm = self.env.ref('mirepuestos_marketplace.pay_pago_movil')
+        form_data = {
+            'csrf_token': csrf_token,
+            'name': 'Registro Test Autopartes Barquisimeto C.A.',
+            'rif': 'J-40777666-5',
+            'whatsapp_number': '04145557766',
+            'email': 'contacto@registrotest.com',
+            'mp_state_id': str(self.state_lara.id),
+            'mp_city_id': str(self.city_bqto.id),
+            'street': 'Av. Venezuela con Calle 22, Barquisimeto',
+            'accepts_cashea': '1',
+            'payment_method_ids': [str(self.pay_cashea.id), str(pay_pm.id)],
+            'sector_ids': [str(self.sec_auto.id)],
+            'brand_ids': [str(self.brand_bosch.id)],
+            'other_brands_text': 'Mahle, Valeo',
+            'wants_odoo_digitalca': '1',
+        }
+        files = [('facade_photos', ('fachada_test.png', io.BytesIO(tiny_png), 'image/png'))]
+        r_post = self.url_open('/registrar-tienda', data=form_data, files=files)
+        self.assertEqual(r_post.status_code, 200)
+        self.assertIn('Registro recibido', r_post.text)
+
+        vendor = self.env['res.partner'].sudo().search([('rif', '=', 'J-40777666-5')], limit=1)
+        self.assertTrue(vendor)
+        self.assertTrue(vendor.is_mirepuestos_vendor)
+        self.assertTrue(vendor.accepts_cashea)
+        self.assertEqual(len(vendor.facade_photo_ids), 1)
+        self.assertIn('Mahle', vendor.get_all_brands_list())
+        lead = self.env['crm.lead'].sudo().search([('partner_id', '=', vendor.id)], limit=1)
+        self.assertTrue(lead)

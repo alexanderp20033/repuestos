@@ -5,7 +5,7 @@
             <meta name="theme-color" content="#0b3d91"/>
             <link rel="manifest" href="/manifest.webmanifest"/>
             <link rel="icon" type="image/png" href="/mirepuestos_marketplace/static/description/icon.png"/>
-            <meta t-if="no_index" name="robots" content="noindex, follow"/>
+            <meta t-if="mp_no_index" name="robots" content="noindex, follow"/>
             <meta t-if="mp_meta_description" name="description" t-att-content="mp_meta_description"/>
             <link t-if="canonical_url" rel="canonical" t-att-href="canonical_url"/>
             <meta t-if="mp_meta_title" property="og:title" t-att-content="mp_meta_title"/>

@@ -125,7 +125,7 @@ class MirepuestosPortalController(http.Controller):
             'mp_meta_title': 'mirepuestos.com — Repuestos Verificados en Venezuela sin Comisiones | Barquisimeto, Cabudare y Lara',
             'mp_meta_description': 'Como Mercado Libre, pero sin cobrar comisión; como Facebook Marketplace, pero solo de empresas verificadas. Busca repuestos por OEM, Cashea, ciudad y sector en Venezuela.',
             'mp_json_ld': self._build_faq_json_ld(home_faqs),
-            'no_index': False,
+            'mp_no_index': False,
         }
         return request.render('mirepuestos_marketplace.portal_home', values)
 
@@ -309,7 +309,7 @@ class MirepuestosPortalController(http.Controller):
             'mp_meta_title': page_title,
             'mp_meta_description': page_desc,
             'mp_json_ld': extra_json_ld,
-            'no_index': is_noindex,
+            'mp_no_index': is_noindex,
             'digitalca_wa_url': self._get_digitalca_whatsapp_url(),
         }
         return request.render('mirepuestos_marketplace.portal_catalog', values)
@@ -414,7 +414,7 @@ class MirepuestosPortalController(http.Controller):
             'mp_meta_title': f"{part.name}{' — OEM ' + part.oem_part_number if part.oem_part_number else ''} | mirepuestos.com",
             'mp_meta_description': (part.geo_summary_text or part.name)[:160],
             'mp_json_ld': part.get_product_json_ld(base_url=base_url),
-            'no_index': is_paused,
+            'mp_no_index': is_paused,
             'digitalca_wa_url': self._get_digitalca_whatsapp_url(),
         }
         return request.render('mirepuestos_marketplace.portal_part_detail', values)
@@ -468,7 +468,7 @@ class MirepuestosPortalController(http.Controller):
             'canonical_url': f"{base_url}/tiendas",
             'mp_meta_title': 'Tiendas de Repuestos Verificadas en Venezuela | Barquisimeto, Cabudare y Lara — mirepuestos.com',
             'mp_meta_description': 'Directorio de empresas y talleres de repuestos verificados por RIF, foto de fachada, Cashea y contacto directo por WhatsApp.',
-            'no_index': len(vendors) == 0,
+            'mp_no_index': len(vendors) == 0,
             'digitalca_wa_url': self._get_digitalca_whatsapp_url(),
         }
         return request.render('mirepuestos_marketplace.portal_vendors_directory', values)
@@ -505,7 +505,7 @@ class MirepuestosPortalController(http.Controller):
             'mp_meta_title': f"{vendor.name} — Tienda Verificada en {vendor.mp_city_id.name or 'Venezuela'} | mirepuestos.com",
             'mp_meta_description': (vendor.vendor_description or f"{vendor.name} (RIF: {vendor.rif or 'en verificación'}). {vendor.payment_methods or 'Contacto directo por WhatsApp.'}")[:160],
             'mp_json_ld': vendor.get_vendor_json_ld(base_url=base_url),
-            'no_index': vendor.lifecycle_status == 'paused_commercial',
+            'mp_no_index': vendor.lifecycle_status == 'paused_commercial',
             'digitalca_wa_url': self._get_digitalca_whatsapp_url(),
         }
         return request.render('mirepuestos_marketplace.portal_vendor_profile', values)
@@ -651,7 +651,7 @@ class MirepuestosPortalController(http.Controller):
                     ),
                     'canonical_url': f"{base_url}/registrar-tienda",
                     'mp_meta_title': 'Registro Recibido — mirepuestos.com',
-                    'no_index': True,
+                    'mp_no_index': True,
                 })
 
         values = {
@@ -664,7 +664,7 @@ class MirepuestosPortalController(http.Controller):
             'canonical_url': f"{base_url}/registrar-tienda",
             'mp_meta_title': 'Registra y Verifica tu Tienda Gratis | mirepuestos.com',
             'mp_meta_description': 'Publica tu empresa de repuestos o taller sin comisión en mirepuestos.com. Verificación gratuita por RIF, foto de fachada, Cashea y contacto directo por WhatsApp.',
-            'no_index': False,
+            'mp_no_index': False,
             'digitalca_wa_url': self._get_digitalca_whatsapp_url(),
         }
         return request.render('mirepuestos_marketplace.portal_vendor_register', values)
